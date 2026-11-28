@@ -27,6 +27,7 @@ module ares_capi
   use ares_dynamics, only: twobody_t
   use ares_bodies, only: body_t, body_lookup
   use ares_atm_ussa76, only: atm_state_t, ussa76
+  use ares_rotation, only: iau_orientation, iau_icrf_to_body_fixed
   implicit none
   private
 
@@ -153,6 +154,23 @@ contains
     out = [s%z_km, s%h_km, s%t_k, s%tm_k, s%p_pa, s%rho, s%a_ms, s%mu, s%nu, s%g_ms2]
     ares_atm_ussa76_eval = st
   end function ares_atm_ussa76_eval
+
+  !> IAU 2015 orientation. out(4) = pole RA [deg], pole Dec [deg], W [deg], dW/dt [deg/day];
+  !> m(9) = ICRF -> body-fixed matrix, column-major (Fortran order). mean /= 0 drops periodic pole terms.
+  integer(c_int) function ares_body_orientation(naif, jd_tdb, mean, out, m) bind(C, name='ares_body_orientation')
+    integer(c_int), value :: naif, mean
+    real(c_double), value :: jd_tdb
+    real(c_double), intent(out) :: out(4), m(9)
+    real(dp) :: mm(3, 3)
+    integer :: st
+    call iau_orientation(naif, jd_tdb, out(1), out(2), out(3), out(4), st, mean /= 0)
+    m = 0.0_dp
+    if (st == ARES_OK .and. mean == 0) then
+      call iau_icrf_to_body_fixed(naif, jd_tdb, mm, st)
+      m = reshape(mm, [9])
+    end if
+    ares_body_orientation = st
+  end function ares_body_orientation
 
   !> Body constants: GM [km^3/s^2], radius [km], is_system (1 if GM includes satellites).
   integer(c_int) function ares_body_info(naif, gm, r_eq, is_system) bind(C, name='ares_body_info')

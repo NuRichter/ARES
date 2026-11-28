@@ -50,6 +50,8 @@ set(ARES_CORE_SOURCES
   fortran/ephemeris/ares_ephem_table.f90
   fortran/io/ares_binfile.F90
   fortran/ephemeris/ares_spk.f90
+  fortran/ephemeris/ares_iau_rotation_data.f90
+  fortran/ephemeris/ares_rotation.f90
   fortran/ephemeris/ares_ephemeris.f90
   fortran/integration/ares_rk_tableaux.f90
   fortran/integration/ares_ode.f90
@@ -101,6 +103,7 @@ if(ARES_BUILD_TESTS)
       scientific_validation/val_ephemeris
       scientific_validation/val_earth_mars
       scientific_validation/val_spk
+      scientific_validation/val_rotation
       environmental/val_atmosphere
       environmental/val_drag
       scenarios/scn_lambert_battery)

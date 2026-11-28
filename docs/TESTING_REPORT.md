@@ -22,7 +22,8 @@ Status vocabulary: PASS · FAIL · WARNING · SKIPPED · NOT VALIDATED (measured
 | val_atmosphere (added 2026-11-29) | environmental validation (USSA-1976) | 29 | 0 | 0 | 0 |
 | test_binding_labels (added 2026-11-29) | static guard (C labels vs module names) | 1 | 0 | 0 | 0 |
 | val_drag (added 2026-11-29) | environment → dynamics coupling | 5 | 0 | 0 | 0 |
-| **Total** | | **228** | **0** | **14** | **9** |
+| val_rotation (added 2026-11-29) | body orientation vs Horizons | 14 | 0 | 0 | 0 |
+| **Total** | | **242** | **0** | **14** | **9** |
 
 Reproduce: `cmake -S . -B build -G Ninja && cmake --build build && ctest --test-dir build` then
 `python -I -m unittest discover -s tests/python -v`.
@@ -81,6 +82,8 @@ Venus, EMB, Mars, Jupiter (maxima up to 1.7x nominal → 11 WARNINGs).
 | 11 | JD-based finite-difference check limited by binary64 JD resolution (~40 µs) | val_spk | difference in ET seconds |
 | 12 | Binding label `ares_atm_ussa76` equal to module name again (stack overflow) | Python binding | renamed + static guard test |
 | 13 | USSA M₀ normalised by ΣF (28.96451) instead of the standard's ΣF·M (28.9644) | val_atmosphere | use Table 10 value |
+| 14 | PCK parser treated a prose line beginning with `\begindata` as a data block (no value changed: later assignment won) | generator duplicate check | stand-alone token only + duplicate rejection |
+| 15 | Pole check failed for Mars/Jupiter/Neptune (1.6°/0.004°/0.6°): Horizons BODY plane is the mean pole | val_rotation | mean option; finding documented (D-014) |
 
 ## Threshold changes and their justification
 * COE state round-trip 1e-12 → 1e-11: hyperbolic cases near the asymptote amplify ν rounding.

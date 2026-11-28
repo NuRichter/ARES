@@ -21,6 +21,7 @@ program ares_cli
   use ares_transfer
   use ares_io
   use ares_atm_ussa76
+  use ares_rotation, only: iau_orientation
   use, intrinsic :: iso_fortran_env, only: output_unit, error_unit
   implicit none
 
@@ -41,6 +42,7 @@ program ares_cli
   case ('optimize'); call cmd_optimize()
   case ('porkchop'); call cmd_porkchop()
   case ('atm');      call cmd_atm()
+  case ('orient');   call cmd_orient()
   case ('help', '--help', '-h'); call usage()
   case default
     call fail(ARES_ERR_INPUT, 'unknown command "' // cmd // '" (try: ares help)')
@@ -59,6 +61,7 @@ contains
     write(*, '(a)') '  ares porkchop --dep-start D --dep-end D --tof-min N --tof-max N'
     write(*, '(a)') '                [--dep-step N] [--tof-step N] --out FILE.csv [mission options]'
     write(*, '(a)') '  ares atm      <geometric-altitude-km> [--json]   (U.S. Standard Atmosphere 1976, -5..86 km)'
+    write(*, '(a)') '  ares orient   <naif-id> <epoch-utc> [--mean] [--json]   (IAU 2015 pole and prime meridian)'
     write(*, '(a)') 'Epochs: UTC, ISO-8601 (YYYY-MM-DD[THH:MM[:SS]]). Durations in days.'
     write(*, '(a)') 'Mission options: --from NAIF (399) --to NAIF (499) --model auto|spk|table|approx'
     write(*, '(a)') '  --park-alt KM (200) --peri-alt KM (400) --apo-alt KM (400) --no-capture'
@@ -362,6 +365,35 @@ contains
       write(*, '(a,f12.5,a)')  '  gravity                ', s%g_ms2, ' m/s^2'
     end if
   end subroutine cmd_atm
+
+  subroutine cmd_orient()
+    integer :: naif, st
+    real(dp) :: jd, ra, dec, w, wdot
+    logical :: mean
+    if (nargs < 3) call fail(ARES_ERR_INPUT, 'usage: ares orient <naif-id> <epoch-utc> [--mean]')
+    naif = nint(num(arg(2), 'naif-id', 0.0_dp))
+    jd = epoch_tdb(arg(3), 'orient')
+    mean = flag('--mean')
+    call iau_orientation(naif, jd, ra, dec, w, wdot, st, mean)
+    if (st /= ARES_OK) call fail(st, 'no IAU rotation model for this body (10, 199..899, 301 supported)')
+    if (flag('--json')) then
+      write(*, '(a)') '{' // json_kv_int('naif', naif) // ', ' // json_kv_real('jd_tdb', jd) // ', ' // &
+        json_kv_str('model', trim(merge('IAU2015 mean', 'IAU2015 true', mean))) // ', ' // &
+        json_kv_real('pole_ra_deg', ra) // ', ' // json_kv_real('pole_dec_deg', dec) // ', ' // &
+        json_kv_real('w_deg', w) // ', ' // json_kv_real('wdot_deg_per_day', wdot) // '}'
+    else
+      write(*, '(a,i0,a,a)') 'body ', naif, '  epoch ', utc_str(jd)
+      if (mean) then
+        write(*, '(a)') 'model             IAU 2015 (NAIF pck00011), MEAN pole (no periodic terms)'
+      else
+        write(*, '(a)') 'model             IAU 2015 (NAIF pck00011), true pole'
+      end if
+      write(*, '(a,f14.8)') 'pole RA  [deg]    ', ra
+      write(*, '(a,f14.8)') 'pole Dec [deg]    ', dec
+      write(*, '(a,f14.8)') 'W [deg]           ', w
+      write(*, '(a,f16.10)') 'dW/dt [deg/day]   ', wdot
+    end if
+  end subroutine cmd_orient
 
   function itoa(i) result(s)
     integer, intent(in) :: i

@@ -44,12 +44,31 @@ impulsive departure from a circular parking orbit, Δv = √(v∞² + 2μ/r_p) �
 (r_p, r_a), Δv = √(v∞² + 2μ/r_p) − √(μ(2/r_p − 1/a)). Porkchop grids (OpenMP), Type I/II filtering,
 grid + Nelder–Mead optimisation, conditioning guard (ADR-005).
 
+## Body orientation (`fortran/ephemeris/ares_rotation.f90`)
+IAU WGCCRE 2015 rotational elements (Archinal et al. 2018; Mars model from Kuchynka et al. 2014) for the Sun,
+the planets and the Moon, generated from NAIF `pck00011.tpc` by `tools/gen_iau_rotation.py` (no hand-typed
+constants). Pole α₀, δ₀ and prime meridian W include the periodic nutation-precession terms
+(quadratic phase angles for Mars). Frames: body equator and IAU node of date, M = R1(90°−δ₀) R3(90°+α₀);
+body-fixed, M = R3(W) R1(90°−δ₀) R3(90°+α₀). Rotating-frame velocity v = M v − ω × r with ω = Ẇ ẑ.
+
+Two orientations are exposed (D-014):
+* **true** (default): full model, which is SPICE's `IAU_MARS`. Horizons observer quantity 14 matches it.
+* **mean** (`mean=.true.`, `ares orient --mean`): periodic pole terms dropped. This is what Horizons uses
+  for `REF_PLANE=BODY` ("body mean equator and node of date"). For Mars the two poles differ by ~1.6°,
+  because IAU 2015 represents part of Mars precession as a 1.59° term with a ~71,000-year period.
+
+Validation (`val_rotation`, 14/14):
+* Poles of Mercury … Neptune against Horizons BODY vectors (mean model): ≤ 6×10⁻¹⁴°.
+* Mars sub-Earth point against Horizons Q14, using light-time geometry and the true model:
+  5×10⁻⁵° longitude, 2×10⁻⁶° latitude, 1960–2140.
+* Mars sidereal period 360/W₁ = 24.6229621 h against Horizons' 24.622962 h.
+
 ## Limitations (explicit)
 * No launch-vehicle model, no parking-orbit inclination/plane-change cost, no launch-site constraints.
-* Arrival asymptote is reported in ICRF, not in the Mars equatorial frame; no B-plane targeting yet.
+* No B-plane targeting yet. The Mars true-equator frame now exists, so the arrival asymptote can be expressed in it.
 * Planets are points for the heliocentric arc (no sphere-of-influence patching inside SOIs).
 * No finite burns, staging, gravity assists, J2/harmonics, solar radiation pressure, atmosphere, or
   navigation/TCM modelling yet. The n-body dynamics exist but are only used in one validation analysis
   (Venus+Jupiter+Saturn perturbations move the 2026 Type II arrival point by 36 700 km).
-* CLI mission options are restricted to Earth (399) → Mars (499) because per-body GM/radius tables for
-  other bodies are not yet wired into the transfer configuration.
+* Body orientation uses the IAU cartographic models. These are not precise Earth orientation: no IERS EOP,
+  precession or nutation for Earth, and the IAU Earth model is only a low-accuracy approximation.

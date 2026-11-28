@@ -79,9 +79,10 @@ def lib() -> C.CDLL:
     L.ares_optimize.argtypes = [_PD, _I, _I, _D, _D, _D, _D, _PD, _PD]
     L.ares_body_info.argtypes = [_I, C.POINTER(_D), C.POINTER(_D), C.POINTER(_I)]
     L.ares_atm_ussa76_eval.argtypes = [_D, _PD]
+    L.ares_body_orientation.argtypes = [_I, _D, _I, _PD, _PD]
     for name in ("ares_capi_version", "ares_set_data_dir", "ares_utc_to_tdb", "ares_tdb_to_utc",
                  "ares_lambert_solve", "ares_kepler_propagate", "ares_ode_twobody", "ares_ephem_state",
-                 "ares_transfer_compute", "ares_porkchop", "ares_optimize", "ares_body_info", "ares_atm_ussa76_eval"):
+                 "ares_transfer_compute", "ares_porkchop", "ares_optimize", "ares_body_info", "ares_atm_ussa76_eval", "ares_body_orientation"):
         getattr(L, name).restype = _I
     data = os.environ.get("ARES_DATA_DIR", str(_project_root() / "data"))
     b = data.encode()
@@ -136,6 +137,18 @@ def atmosphere_ussa76(z_km: float) -> dict:
     _check(lib().ares_atm_ussa76_eval(z_km, out), "atmosphere_ussa76")
     keys = ("z_km", "h_km", "t_k", "tm_k", "p_pa", "rho_kgm3", "a_ms", "mu_kgms", "nu_m2s", "g_ms2")
     return {"model": "USSA1976", **{k: float(v) for k, v in zip(keys, out)}}
+
+
+def body_orientation(naif: int, jd_tdb: float, mean: bool = False) -> dict:
+    """IAU 2015 pole (RA, Dec), prime meridian W and its rate; matrix ICRF -> body-fixed (true model only)."""
+    out = np.zeros(4)
+    m = np.zeros(9)
+    _check(lib().ares_body_orientation(naif, jd_tdb, int(mean), out, m), "body_orientation")
+    res = {"model": "IAU2015 mean" if mean else "IAU2015 true", "pole_ra_deg": float(out[0]),
+           "pole_dec_deg": float(out[1]), "w_deg": float(out[2]), "wdot_deg_per_day": float(out[3])}
+    if not mean:
+        res["icrf_to_body_fixed"] = m.reshape(3, 3, order="F")
+    return res
 
 
 def body_info(naif: int) -> dict:

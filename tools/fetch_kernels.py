@@ -4,7 +4,10 @@ Kernels are large binary data products and are NOT committed to git (see .gitign
 checked against the MD5 published by NAIF in
 https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/aa_checksums.txt (retrieved 2026-11-29).
 
-Usage: python -I tools/fetch_kernels.py [de440s] [de442s]
+pck00011.tpc (IAU WGCCRE 2015 rotation constants, text) is also fetched; NAIF publishes no checksum file
+for generic_kernels/pck/, so its MD5 is the one computed at first retrieval (2026-11-29).
+
+Usage: python -I tools/fetch_kernels.py [de440s] [de442s] [pck00011]
 """
 from __future__ import annotations
 
@@ -20,7 +23,9 @@ KERNELS = {
     # name: (file, md5 from NAIF aa_checksums.txt)
     "de440s": ("de440s.bsp", "3917ee56769db332790c751e2168843d"),
     "de442s": ("de442s.bsp", "cc49327e06088124c0e39d8dde9f0b58"),
+    "pck00011": ("pck00011.tpc", "3c0bdc01bb4101d6242cf96ece67a586"),
 }
+BASES = {"pck00011": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/"}
 
 
 def md5(path: Path) -> str:
@@ -39,7 +44,7 @@ def fetch(name: str) -> None:
         print(f"{fname}: present, MD5 OK")
         return
     tmp = out.with_suffix(".part")
-    req = urllib.request.Request(BASE + fname, headers={"User-Agent": "ARES-kernel-fetch/0.1"})
+    req = urllib.request.Request(BASES.get(name, BASE) + fname, headers={"User-Agent": "ARES-kernel-fetch/0.1"})
     with urllib.request.urlopen(req, timeout=120) as r, tmp.open("wb") as f:
         while True:
             b = r.read(1 << 20)

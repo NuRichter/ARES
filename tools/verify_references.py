@@ -28,7 +28,8 @@ DOI_REFS = [
      "DE440/DE441 ephemerides: GM values and Horizons reference states", "ares_constants, val_ephemeris",
      "abstract + JPL SSD summary"),
     ("archinal2018", "10.1007/s10569-017-9805-5", "planetary constants",
-     "IAU WGCCRE 2015 radii (via JPL SSD phys_par)", "ares_constants", "cited via JPL SSD table"),
+     "IAU WGCCRE 2015 radii (via JPL SSD phys_par); pole and prime-meridian models (via NAIF pck00011)",
+     "ares_constants, ares_rotation", "cited via JPL SSD table and NAIF pck00011"),
     ("dormand1980", "10.1016/0771-050X(80)90013-3", "numerical integration",
      "Dormand-Prince 5(4) embedded RK pair", "fortran/integration", "coefficients via SciPy source"),
     ("nelder1965", "10.1093/comjnl/7.4.308", "optimization",
@@ -77,6 +78,12 @@ URL_REFS = [
     ("naif_spk_req", "SPK and DAF Required Reading", "NAIF, JPL", "2017-2021",
      "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/FORTRAN/req/spk.html", "file formats",
      "DAF/SPK type-2 layout implemented in ares_spk", "official documents read"),
+    ("kuchynka2014", "New constraints on Mars rotation determined from radiometric tracking of the Opportunity Mars Exploration Rover",
+     "Kuchynka, P. et al.", "2014", "https://doi.org/10.1016/j.icarus.2013.11.015", "reference frames",
+     "Mars rotation model adopted by IAU 2015", "DOI resolved below if available"),
+    ("naif_pck00011", "pck00011.tpc generic text PCK (IAU 2015 rotational elements)", "Bachman, N. (NAIF, JPL)",
+     "2022", "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc", "data / reference frames",
+     "source of the generated ares_iau_rotation_data module", "file read; MD5 3c0bdc01bb4101d6242cf96ece67a586"),
     ("hairer1993", "Solving Ordinary Differential Equations I: Nonstiff Problems (2nd ed.)",
      "Hairer, E.; Norsett, S. P.; Wanner, G.", "1993", "https://doi.org/10.1007/978-3-540-78862-1",
      "numerical integration", "DOP853 method and step control", "DOI resolved below if available"),
@@ -84,7 +91,8 @@ URL_REFS = [
      "Virtanen, P. et al.", "2020", "https://doi.org/10.1038/s41592-019-0686-2",
      "software", "DOP853 coefficients source; cross-implementation check", "DOI resolved below if available"),
 ]
-EXTRA_DOIS = {"hairer1993": "10.1007/978-3-540-78862-1", "scipy2020": "10.1038/s41592-019-0686-2"}
+EXTRA_DOIS = {"hairer1993": "10.1007/978-3-540-78862-1", "scipy2020": "10.1038/s41592-019-0686-2",
+              "kuchynka2014": "10.1016/j.icarus.2013.11.015"}
 
 
 def crossref(doi: str) -> dict | None:

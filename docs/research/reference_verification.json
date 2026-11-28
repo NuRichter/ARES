@@ -97,6 +97,16 @@
     "method": "official-url"
   },
   {
+    "key": "kuchynka2014",
+    "ok": true,
+    "method": "crossref"
+  },
+  {
+    "key": "naif_pck00011",
+    "ok": true,
+    "method": "official-url"
+  },
+  {
     "key": "hairer1993",
     "ok": true,
     "method": "crossref"

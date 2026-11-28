@@ -1,0 +1,186 @@
+API VERSION: 1.2
+API SOURCE: NASA/JPL Horizons API
+
+*******************************************************************************
+ Revised: June 02, 2025                 Mars                            499 / 4
+ 
+ PHYSICAL DATA (updated 2025-Jun-02):
+  Vol. mean radius (km) = 3389.92+-0.04   Density (g/cm^3)      =  3.933(5+-4)
+  Mass x10^23 (kg)      =    6.4171       Flattening, f         =  1/169.779
+  Volume (x10^10 km^3)  =   16.318        Equatorial radius (km)=  3396.19
+  Sidereal rot. period  =   24.622962 hr  Sid. rot. rate, rad/s =  0.0000708822 
+  Mean solar day (sol)  =   88775.24415 s Polar gravity m/s^2   =  3.758
+  Core radius (km)      = ~1700           Equ. gravity  m/s^2   =  3.71
+  Geometric Albedo      =    0.150                                              
+
+  GM (km^3/s^2)         = 42828.375662    Mass ratio (Sun/Mars) = 3098703.59
+  GM 1-sigma (km^3/s^2) = +- 0.00028      Mass of atmosphere, kg= ~ 2.5 x 10^16
+  Mean temperature (K)  =  210            Atmos. pressure (bar) =    0.0056 
+  Obliquity to orbit    =   25.19 deg     Max. angular diam.    =  17.9"
+  Mean sidereal orb per =    1.88081578 y Visual mag. V(1,0)    =  -1.52
+  Mean sidereal orb per =  686.98 d       Orbital speed,  km/s  =  24.13
+  Hill's sphere rad. Rp =  319.8          Escape speed, km/s    =   5.027
+                                 Perihelion  Aphelion    Mean
+  Solar Constant (W/m^2)         717         493         589
+  Maximum Planetary IR (W/m^2)   470         315         390
+  Minimum Planetary IR (W/m^2)    30          30          30
+*******************************************************************************
+
+
+*******************************************************************************
+Ephemeris / API_USER Sat Nov 28 11:28:47 2026 Pasadena, USA      / Horizons    
+*******************************************************************************
+Target body name: Mars (499)                      {source: mar099}
+Center body name: Earth (399)                     {source: DE441}
+Center-site name: GEOCENTRIC
+*******************************************************************************
+Start time      : A.D. 1960-Jan-01 00:00:00.0000 TT      
+Stop  time      : A.D. 2140-Jan-01 00:00:00.0000 TT      
+Step-size       : 2160000 minutes
+*******************************************************************************
+Target pole/equ : IAU_MARS                        {West-longitude positive}
+Target radii    : 3396.19, 3396.19, 3376.2 km     {Equator_a, b, pole_c}       
+Center geodetic : 0.0, 0.0, -6378.137             {E-lon(deg),Lat(deg),Alt(km)}
+Center cylindric: 0.0, 0.0, 0.0                   {E-lon(deg),Dxy(km),Dz(km)}
+Center pole/equ : ITRF93                          {East-longitude positive}
+Center radii    : 6378.137, 6378.137, 6356.752 km {Equator_a, b, pole_c}       
+Target primary  : Sun
+Vis. interferer : MOON (R_eq= 1737.400) km        {source: DE441}
+Rel. light bend : Sun                             {source: DE441}
+Rel. lght bnd GM: 1.3271E+11 km^3/s^2                                          
+Atmos refraction: NO (AIRLESS)
+RA format       : DEG
+Time format     : JD  
+Calendar mode   : Mixed Julian/Gregorian
+EOP file        : eop.261127.p270223                                           
+EOP coverage    : DATA-BASED 1962-JAN-20 TO 2026-NOV-27. PREDICTS-> 2027-FEB-22
+Units conversion: 1 au= 149597870.700 km, c= 299792.458 km/s, 1 day= 86400.0 s 
+Table cut-offs 1: Elevation (-90.0deg=NO ),Airmass (>38.000=NO), Daylight (NO )
+Table cut-offs 2: Solar elongation (  0.0,180.0=NO ),Local Hour Angle( 0.0=NO )
+Table cut-offs 3: RA/DEC angular rate (     0.0=NO )                           
+Table format    : Comma Separated Values (spreadsheet)
+*******************************************************************************
+Date_________JDTT, , , ObsSub-LON, ObsSub-LAT,  1-way_down_LT,
+**************************************************************
+$$SOE
+2436934.500000000, , , 185.292498,   1.302154,    19.93492373,
+2438434.500000000, , , 145.667489, -21.747355,    19.71074739,
+2439934.500000000, , ,  96.050750, -22.773488,    19.07701153,
+2441434.500000000, , ,  59.722233,  -2.193632,    18.17522699,
+2442934.500000000, , ,  30.576775,  18.511598,    16.55776439,
+2444434.500000000, , , 354.878123,  26.295337,    13.29879064,
+2445934.500000000, , , 311.794238,  11.314570,     7.86162649,
+2447434.500000000, , , 210.677340, -21.908362,     3.30814333,
+2448934.500000000, , , 120.627347,  12.521203,     7.29644115,
+2450434.500000000, , ,  76.780058,  24.621545,    10.84077034,
+2451934.500000000, , ,  36.794022,  13.727811,    12.92661113,
+2453434.500000000, , , 358.993670, -10.764662,    14.95936780,
+2454934.500000000, , , 310.311658, -25.813431,    17.84976877,
+2456434.500000000, , , 264.299629, -13.045842,    20.48577076,
+2457934.500000000, , , 233.084752,   9.552318,    21.76860605,
+2459434.500000000, , , 202.031182,  24.621372,    21.44066776,
+2460934.500000000, , , 165.841863,  22.424773,    19.25318410,
+2462434.500000000, , , 130.402399,   1.499986,    15.07061046,
+2463934.500000000, , ,  83.973556, -23.602172,     9.90280201,
+2465434.500000000, , ,  15.884638, -15.513775,     6.63588571,
+2466934.500000000, , , 318.690784,  16.008961,     5.76107155,
+2468434.500000000, , , 251.643489,  17.973274,     5.49443556,
+2469934.500000000, , , 183.621847, -15.785575,     7.23160694,
+2471434.500000000, , , 119.301239, -22.192133,    12.27297754,
+2472934.500000000, , ,  77.168197,  -0.912105,    17.45767700,
+2474434.500000000, , ,  45.378136,  19.382758,    20.59138885,
+2475934.500000000, , ,  10.299828,  25.631110,    21.64741071,
+2477434.500000000, , , 335.281561,  12.897959,    21.07087836,
+2478934.500000000, , , 300.442151, -11.697121,    19.28765051,
+2480434.500000000, , , 252.940474, -26.367899,    16.82727432,
+2481934.500000000, , , 207.446915, -12.580732,    14.69314439,
+2483434.500000000, , , 175.362766,  10.957173,    12.74091316,
+2484934.500000000, , , 139.329506,  25.695016,     9.70686989,
+2486434.500000000, , ,  83.684575,  14.592022,     4.92724075,
+2487934.500000000, , , 312.711884, -18.330658,     4.79568454,
+2489434.500000000, , , 256.864569,   8.513830,    10.78458339,
+2490934.500000000, , , 219.863618,  24.211167,    14.86770544,
+2492434.500000000, , , 182.178681,  20.843078,    16.93338045,
+2493934.500000000, , , 147.794407,   0.542303,    18.05873795,
+2495434.500000000, , , 107.397985, -22.104469,    19.19606219,
+2496934.500000000, , ,  57.540784, -22.239821,    20.12932255,
+2498434.500000000, , ,  21.420823,  -1.434681,    20.34699816,
+2499934.500000000, , , 352.434736,  18.881433,    19.52396143,
+2501434.500000000, , , 317.856704,  26.216042,    17.04641437,
+$$EOE
+*******************************************************************************
+Column meaning:
+ 
+TIME
+
+  Terrestrial Time ("TT") output was requested. This continuous timescale
+is the relativistic proper time of a clock at rest on the Earth's geoid (at
+"mean sea level"), but defined for a specified gravitational time dilation,
+so a coordinate time. It is appropriate for observations and measurements
+from the surface of the Earth.
+
+  TT runs at a uniform rate of one SI second per second and is independent of
+irregularities in Earth's rotation. It is a theoretical ideal, approximated
+(with a constant offset of 32.184 seconds) by the measured International Atomic
+Time (TAI) after 1955.  TT is the relativistic successor to the now deprecated
+non-relativistic Ephemeris Time (ET).
+
+  The TT scale requested here is a time-scale conversion from internal
+Barycentric Dynamical Time (TDB) and differs periodically from TDB with an
+amplitude less than 2 ms for several thousand years centered on present.
+The time-scale conversion for Earth is used regardless of observer location
+within the solar system, although clock rates may differ due to the local
+gravity field.
+
+  Any 'b' symbol in the 1st-column denotes a B.C. date. First-column blank
+(" ") denotes an A.D. date.
+ 
+CALENDAR SYSTEM
+
+  Mixed calendar mode was active such that calendar dates after AD 1582-Oct-15
+(if any) are in the modern Gregorian system. Dates prior to 1582-Oct-5 (if any)
+are in the Julian calendar system, which is automatically extended for dates
+prior to its adoption on 45-Jan-1 BC.  The Julian calendar is useful for
+matching historical dates. The Gregorian calendar more accurately corresponds
+to the Earth's orbital motion and seasons. A "Gregorian-only" calendar mode is
+available if such physical events are the primary interest.
+
+  NOTE: "n.a." in output means quantity "not available" at the print-time.
+ 
+ 'ObsSub-LON, ObsSub-LAT,' =
+   Apparent planetodetic longitude and latitude of the center of the target
+disc seen by the OBSERVER at print-time. This is NOT exactly the same as the
+"nearest" sub-point for a non-spherical target shape (since the center of
+the disc might not be the point closest to the observer), but is generally
+very close if not a very irregular body shape. Down-leg light travel-time
+from target to observer is taken into account. Latitude is the angle between
+the equatorial plane and the line perpendicular to the reference ellipsoid of
+the body, so includes body oblateness. The reference ellipsoid is an oblate
+spheroid with a single flatness coefficient in which the y-axis body radius
+is taken to be the same value as the x-axis radius. Positive longitude is to
+the WEST for this target. Cartographic system is given in the header.
+   Units: DEGREES DEGREES
+ 
+ '1-way_down_LT,' =
+   1-way down-leg light-time from target center to observer. The elapsed time
+since light (observed at print-time) would have left or reflected off a point
+at the center of the target. Units: MINUTES
+
+Computations by ...
+
+    Solar System Dynamics Group, Horizons On-Line Ephemeris System
+    4800 Oak Grove Drive, Jet Propulsion Laboratory
+    Pasadena, CA  91109   USA
+
+    General site: https://ssd.jpl.nasa.gov/
+    Mailing list: https://ssd.jpl.nasa.gov/email_list.html
+    System news : https://ssd.jpl.nasa.gov/horizons/news.html
+    User Guide  : https://ssd.jpl.nasa.gov/horizons/manual.html
+    Connect     : browser        https://ssd.jpl.nasa.gov/horizons/app.html#/x
+                  API            https://ssd-api.jpl.nasa.gov/doc/horizons.html
+                  command-line   telnet ssd.jpl.nasa.gov 6775
+                  e-mail/batch   https://ssd.jpl.nasa.gov/ftp/ssd/horizons_batch.txt
+                  scripts        https://ssd.jpl.nasa.gov/ftp/ssd/SCRIPTS
+    Inquiries   : Jon.D.Giorgini@jpl.nasa.gov
+
+*******************************************************************************

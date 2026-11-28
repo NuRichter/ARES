@@ -1,0 +1,159 @@
+API VERSION: 1.2
+API SOURCE: NASA/JPL Horizons API
+
+*******************************************************************************
+ Revised: July 31, 2013                  Sun                                 10
+
+ PHYSICAL PROPERTIES (updated 2024-Oct-30):
+  GM, km^3/s^2          = 132712440041.93938  Mass, 10^24 kg        = ~1988410
+  Vol. mean radius, km  = 695700              Volume, 10^12 km^3    = 1412000
+  Solar radius (IAU2015)= 695700 km           Mean density, g/cm^3  = 1.408
+  Radius (photosphere)  = 696500 km           Angular diam at 1 AU  = 1919.3"
+  Photosphere temp., K  = 6600 (bottom)       Photosphere temp., K  = 4400(top)
+  Photospheric depth    = ~500 km             Chromospheric depth   = ~2500 km
+  Flatness, f           = 0.00005             Adopted sid. rot. per.= 25.38 d
+  Surface gravity       =  274.0 m/s^2        Escape speed, km/s    =  617.7
+  Pole (RA,DEC), deg.   = (286.13, 63.87)     Obliquity to ecliptic = 7.25 deg.
+  Solar constant (1 AU) = 1367.6 W/m^2        Luminosity, 10^24 J/s = 382.8
+  Mass-energy conv rate = 4.260 x 10^9 kg/s   Effective temp, K     = 5772
+  Sunspot cycle         = 11.4 yr             Cycle 24 sunspot min. = 2008 A.D.
+
+  Motion relative to nearby stars = apex : R.A.= 271 deg.; DEC.= +30 deg.
+                                    speed: 19.4 km/s (0.0112 au/day)
+  Motion relative to 2.73K BB/CBR = apex : l= 264.7 +- 0.8; b= 48.2 +- 0.5 deg.
+                                    speed: 369 +-11 km/s
+*******************************************************************************
+
+
+*******************************************************************************
+Ephemeris / API_USER Sat Nov 28 11:28:32 2026 Pasadena, USA      / Horizons
+*******************************************************************************
+Target body name: Sun (10)                        {source: DE441}
+Center body name: Mars (499)                      {source: mar099}
+Center-site name: BODY CENTER
+*******************************************************************************
+Start time      : A.D. 1960-Jan-01 00:00:00.0000 TDB
+Stop  time      : A.D. 2140-Jan-01 00:00:00.0000 TDB
+Step-size       : 2160000 minutes
+*******************************************************************************
+Center geodetic : 0.0, 0.0, 0.0                   {W-lon(deg),Lat(deg),Alt(km)}
+Center cylindric: 0.0, 0.0, 0.0                   {W-lon(deg),Dxy(km),Dz(km)}
+Center pole/equ : IAU_MARS                        {West-longitude positive}
+Center radii    : 3396.19, 3396.19, 3376.2 km     {Equator_a, b, pole_c}
+Output units    : KM-S
+Calendar mode   : Mixed Julian/Gregorian
+Output type     : GEOMETRIC cartesian states
+Output format   : 1 (position only)
+Reference frame : IAU_MARS body equator and node of date
+*******************************************************************************
+            JDTDB,            Calendar Date (TDB),                      X,                      Y,                      Z,
+**************************************************************************************************************************
+$$SOE
+2436934.500000000, A.D. 1960-Jan-01 00:00:00.0000,  1.965390338355918E+08,  1.055234763278454E+08,  2.953516793790309E+07,
+2438434.500000000, A.D. 1964-Feb-09 00:00:00.0000, -2.954343659127077E+07,  1.929713621011958E+08, -6.922672437891695E+07,
+2439934.500000000, A.D. 1968-Mar-19 00:00:00.0000, -2.075095500120222E+08, -5.131947750459880E+06, -6.414695990148895E+07,
+2441434.500000000, A.D. 1972-Apr-27 00:00:00.0000, -1.096602115359771E+08, -2.116014078402046E+08,  3.092059619915698E+07,
+2442934.500000000, A.D. 1976-Jun-05 00:00:00.0000,  1.110626259614944E+08, -2.005297627728417E+08,  9.740893107206166E+07,
+2444434.500000000, A.D. 1980-Jul-14 00:00:00.0000,  2.249042921722403E+08,  1.193803682742640E+06,  7.086825514352258E+07,
+2445934.500000000, A.D. 1984-Aug-22 00:00:00.0000,  9.087387297824781E+07,  1.899494140646385E+08, -3.017361512025283E+07,
+2447434.500000000, A.D. 1988-Sep-30 00:00:00.0000, -1.583180524662345E+08,  1.080468846324780E+08, -8.367892667908154E+07,
+2448934.500000000, A.D. 1992-Nov-08 00:00:00.0000, -1.832381132843108E+08, -1.389359086003390E+08, -1.490159278695758E+07,
+2450434.500000000, A.D. 1996-Dec-17 00:00:00.0000,  1.226001719175185E+07, -2.352870024029256E+08,  7.692917547713569E+07,
+2451934.500000000, A.D. 2001-Jan-25 00:00:00.0000,  1.993932788001942E+08, -1.038583596317126E+08,  9.538562049285477E+07,
+2453434.500000000, A.D. 2005-Mar-05 00:00:00.0000,  1.828834087202601E+08,  1.256578526432131E+08,  1.889150857466030E+07,
+2454934.500000000, A.D. 2009-Apr-13 00:00:00.0000, -5.615514765202875E+07,  1.842685534372034E+08, -7.500279362217449E+07,
+2456434.500000000, A.D. 2013-May-22 00:00:00.0000, -2.097052112050362E+08, -3.119422472224591E+07, -5.670602180122192E+07,
+2457934.500000000, A.D. 2017-Jun-30 00:00:00.0000, -8.895044043415856E+07, -2.214602725948934E+08,  4.062241048854563E+07,
+2459434.500000000, A.D. 2021-Aug-08 00:00:00.0000,  1.307730057576388E+08, -1.867585468161866E+08,  9.941057723049903E+07,
+2460934.500000000, A.D. 2025-Sep-16 00:00:00.0000,  2.235473621442744E+08,  2.537851803047471E+07,  6.288165883362720E+07,
+2462434.500000000, A.D. 2029-Oct-25 00:00:00.0000,  6.568060348803411E+07,  1.965167481898076E+08, -4.026171351922829E+07,
+2463934.500000000, A.D. 2033-Dec-03 00:00:00.0000, -1.744541168785802E+08,  8.485198869454832E+07, -8.158244452393156E+07,
+2465434.500000000, A.D. 2038-Jan-11 00:00:00.0000, -1.702172992036837E+08, -1.586594570148574E+08, -4.574563750334322E+06,
+2466934.500000000, A.D. 2042-Feb-19 00:00:00.0000,  3.532948486761864E+07, -2.315340085162293E+08,  8.313103102943555E+07,
+2468434.500000000, A.D. 2046-Mar-30 00:00:00.0000,  2.094123465309408E+08, -8.164164072918236E+07,  9.164555361116621E+07,
+2469934.500000000, A.D. 2050-May-08 00:00:00.0000,  1.665454171875147E+08,  1.440324652476362E+08,  7.937035959747650E+06,
+2471434.500000000, A.D. 2054-Jun-16 00:00:00.0000, -8.172026773873144E+07,  1.724024358151200E+08, -7.944793566327879E+07,
+2472934.500000000, A.D. 2058-Jul-25 00:00:00.0000, -2.087685400954221E+08, -5.691724868321429E+07, -4.836472833969273E+07,
+2474434.500000000, A.D. 2062-Sep-02 00:00:00.0000, -6.729048560724543E+07, -2.288366531828005E+08,  4.985272023287641E+07,
+2475934.500000000, A.D. 2066-Oct-11 00:00:00.0000,  1.491217759313594E+08, -1.711123928148488E+08,  1.003812592496193E+08,
+2477434.500000000, A.D. 2070-Nov-19 00:00:00.0000,  2.194867122855093E+08,  4.927159340940078E+07,  5.411753235625212E+07,
+2478934.500000000, A.D. 2074-Dec-28 00:00:00.0000,  3.937135983534229E+07,  1.997815984219699E+08, -4.967131510763930E+07,
+2480434.500000000, A.D. 2079-Feb-05 00:00:00.0000, -1.876403225690532E+08,  6.037894164619993E+07, -7.813413428831780E+07,
+2481934.500000000, A.D. 2083-Mar-16 00:00:00.0000, -1.549970340799100E+08, -1.764566797253670E+08,  5.854673994164929E+06,
+2483434.500000000, A.D. 2087-Apr-24 00:00:00.0000,  5.800815324927475E+07, -2.254030738611520E+08,  8.846023871187977E+07,
+2484934.500000000, A.D. 2091-Jun-02 00:00:00.0000,  2.170999204693097E+08, -5.859001818835413E+07,  8.689016916304445E+07,
+2486434.500000000, A.D. 2095-Jul-11 00:00:00.0000,  1.477632386316503E+08,  1.603919182147867E+08, -3.167514110302448E+06,
+2487934.500000000, A.D. 2099-Aug-19 00:00:00.0000, -1.058772216783570E+08,  1.574266026574787E+08, -8.246411350319299E+07,
+2489434.500000000, A.D. 2103-Sep-28 00:00:00.0000, -2.048768535349718E+08, -8.177714659507275E+07, -3.934170873888425E+07,
+2490934.500000000, A.D. 2107-Nov-06 00:00:00.0000, -4.488845813097522E+07, -2.337064178261648E+08,  5.853315771898159E+07,
+2492434.500000000, A.D. 2111-Dec-15 00:00:00.0000,  1.659045608744615E+08, -1.536939454889948E+08,  1.002896839459624E+08,
+2493934.500000000, A.D. 2116-Jan-23 00:00:00.0000,  2.126672732676257E+08,  7.242119219904527E+07,  4.469970066378015E+07,
+2495434.500000000, A.D. 2120-Mar-02 00:00:00.0000,  1.228721595912711E+07,  1.997381652587664E+08, -5.828820909247264E+07,
+2496934.500000000, A.D. 2124-Apr-10 00:00:00.0000, -1.977484534213613E+08,  3.482671284838589E+07, -7.335777178738850E+07,
+2498434.500000000, A.D. 2128-May-19 00:00:00.0000, -1.379060073555575E+08, -1.921402449240877E+08,  1.622280137515511E+07,
+2499934.500000000, A.D. 2132-Jun-27 00:00:00.0000,  8.008812680706708E+07, -2.169721168926148E+08,  9.287172373208679E+07,
+2501434.500000000, A.D. 2136-Aug-05 00:00:00.0000,  2.223425969773436E+08, -3.490498728528514E+07,  8.114848523797679E+07,
+$$EOE
+**************************************************************************************************************************
+ 
+TIME
+
+  Barycentric Dynamical Time ("TDB" or T_eph) output was requested. This
+continuous coordinate time is equivalent to the relativistic proper time
+of a clock at rest in a reference frame co-moving with the solar system
+barycenter but outside the system's gravity well. It is the independent
+variable in the solar system relativistic equations of motion.
+
+  TDB runs at a uniform rate of one SI second per second and is independent
+of irregularities in Earth's rotation.
+ 
+CALENDAR SYSTEM
+
+  Mixed calendar mode was active such that calendar dates after AD 1582-Oct-15
+(if any) are in the modern Gregorian system. Dates prior to 1582-Oct-5 (if any)
+are in the Julian calendar system, which is automatically extended for dates
+prior to its adoption on 45-Jan-1 BC.  The Julian calendar is useful for
+matching historical dates. The Gregorian calendar more accurately corresponds
+to the Earth's orbital motion and seasons. A "Gregorian-only" calendar mode is
+available if such physical events are the primary interest.
+
+REFERENCE FRAME AND COORDINATES
+
+  Body equator and node of date (IAU_MARS)
+
+    Reference epoch: "of date"
+    Reference plane: ICRF        
+    X-Y plane: central-body IAU_MARS equator plane at reference epoch
+    X-axis   : out along the ascending node of the central-body IAU_MARS
+                equator plane on the reference plane at the reference epoch
+    Z-axis   : along the central-body IAU_MARS north-pole at the reference
+                epoch
+
+  Symbol meaning:
+
+    JDTDB    Julian Day Number, Barycentric Dynamical Time
+      X      X-component of position vector (km)
+      Y      Y-component of position vector (km)
+      Z      Z-component of position vector (km)
+
+ABERRATIONS AND CORRECTIONS
+
+ Geometric state vectors have NO corrections or aberrations applied.
+
+Computations by ...
+
+    Solar System Dynamics Group, Horizons On-Line Ephemeris System
+    4800 Oak Grove Drive, Jet Propulsion Laboratory
+    Pasadena, CA  91109   USA
+
+    General site: https://ssd.jpl.nasa.gov/
+    Mailing list: https://ssd.jpl.nasa.gov/email_list.html
+    System news : https://ssd.jpl.nasa.gov/horizons/news.html
+    User Guide  : https://ssd.jpl.nasa.gov/horizons/manual.html
+    Connect     : browser        https://ssd.jpl.nasa.gov/horizons/app.html#/x
+                  API            https://ssd-api.jpl.nasa.gov/doc/horizons.html
+                  command-line   telnet ssd.jpl.nasa.gov 6775
+                  e-mail/batch   https://ssd.jpl.nasa.gov/ftp/ssd/horizons_batch.txt
+                  scripts        https://ssd.jpl.nasa.gov/ftp/ssd/SCRIPTS
+    Inquiries   : Jon.D.Giorgini@jpl.nasa.gov
+*******************************************************************************

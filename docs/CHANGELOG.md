@@ -15,6 +15,9 @@
   separately (36). `docs/research/corpus/`.
 * Static guard `tests/python/test_binding_labels.py`.
 * `earth_drag_t`: Earth gravity + drag in a co-rotating USSA-1976 atmosphere; `val_drag` (5 checks).
+* Body orientation (IAU 2015, generated from NAIF pck00011): `ares_rotation`, `ares orient`,
+  `ares_body_orientation`, `ares.body_orientation`; true and mean frames; `val_rotation` (14 checks) against
+  Horizons; `tools/fetch_frame_validation.py`, `tools/gen_iau_rotation.py`.
 ### Changed
 * `EPHEM_AUTO` prefers SPK when the kernel is present.
 ### Fixed

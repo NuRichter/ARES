@@ -1,0 +1,81 @@
+tier,judgement,doi,topic,title
+A,D,10.2514/6.2020-1205,asteroid_missions,A CubeSat-based Robotic Asteroid Sampling Mission
+A,D,10.2514/6.1971-829,launch_vehicles,Venus planetology missions using a delta launch vehicle and a planetary explorer spacecraft bus
+A,D,10.1109/icest52640.2021.9483501,dem,Improving a Digital Elevation Model of Mars Based on Principal Curvature Directions
+A,D,10.1109/ci2a69097.2026.11576820,craters,Crater Morph: Automated Lunar Crater Detection
+A,M,10.23919/chicc.2017.8027750,trajopt,Online trajectory optimization based on successive convex optimization
+A,D,10.2514/6.2014-2818,aerothermo,Hypersonic Vehicle Leading Thermal Protection Technology
+A,D,10.1063/1.1618654,solar_wind,Electric Field Statistics in the Solar Wind
+A,D,10.1038/news.2011.380,hazard,Gale Crater on target to become next Mars landing site
+A,D,10.2172/1077173,micrometeoroid,Testbed Environment for Space Situational Awareness: The world’s most accurate simulation of space debris and orbital object tracking
+A,D,10.1016/j.pss.2023.105720,landing,Analytic rock abundance distributions and their application to spacecraft landing hazards
+A,D,10.1002/asna.18730811505,ephemerides,Ephemeris for the Opposition of Jo (85) in 1873
+A,M,10.1016/j.asr.2013.06.009,navigation,Optimal network topology of relative navigation and communication for navigation sharing in fractionated spacecraft cluster
+A,D,10.1016/j.asr.2017.12.014,asteroid_missions,Preliminary orbital analysis for a CubeSat mission to the Didymos binary asteroid system
+A,D,10.3390/atmos13111891,earth_atm_models,Atmospheric Density Response to a Severe Magnetic Storm Detected by the 520 km Altitude Spherical Satellite
+A,D,10.2514/6.2016-5256,orbit_prop,General Perturbations Method for Orbit Lifetime Analysis Incorporating Non-Spherically Symmetrical Atmospheres
+A,D,10.1364/lac.2017.lm4b.1,micrometeoroid,High-Altitude Laser for Orbital Debris Mitigation
+A,D,10.1002/j.2161-4296.1963.tb02054.x,orbit_det,Orbit Determination Using Kalman's Method
+A,D,10.1029/2009je003431,mola_hirise,Analysis of Venusian steep‐sided domes utilizing stereo‐derived topography
+A,M,10.1109/cis58238.2022.00092,rk_methods,Parallelization of multi-trajectory calculation based on Runge-Kutta method
+A,D,10.2514/6.2003-5547,entry,Trajectory Design for a Reusable Launch Vehicle Demonstrator During Re-entry Phase
+A,D,10.2514/6.1977-507,sc_thermal,Spacecraft thermal power systems for cryocooler applications
+A,D,10.1029/rs005i002p00373,mars_atm,First Results of the Mariner‐6 Radio Occultation Measurement of the Lower Atmosphere of Mars
+A,D,10.2514/1.24525,elec_prop,Numerical Analysis of Hall Thruster Firing Tests
+A,D,10.2514/6.2013-3888,elec_prop,Simulations of Ion Thruster Plume Contamination with A Whole Grid Sputtered Mo Source Model
+A,M,10.2514/6.2023-2148,chem_prop,Unsteady RANS Simulations with Uncertainty Quantification of Spray Combustor Under Liquid Rocket Engine Relevant Conditions
+A,D,10.2514/6.2012-5070,gravity_assist,Search &amp; Selection for Future Flyby Targets for the DI/EPOXI Spacecraft
+A,D,10.2514/6.2003-5544,launch_vehicles,Launch Condition Deviations of Reusable Launch Vehicle Simulations in Exo-Atmospheric Zoom Climbs
+A,M,10.1109/icra.2015.7138976,direct_coll,Safe trajectory planning for multiple aerial vehicles with Segmentation-adaptive Pseudospectral collocation
+A,D,10.1051/swsc/2025051,ionosphere,Ionospheric scintillation modeling. I. Validity of the plane wave approximation for an electromagnetic wave illuminating the ionosphere
+A,D,10.1029/2022sw003299,ionosphere,A Low‐Latitude Three‐Dimensional Ionospheric Electron Density Model Based on Radio Occultation Data Using Artificial Neural Networks With Prior Knowledge
+A,D,10.1029/2019sw002231,space_weather,"The Challenge Posed by Space Weather to High‐Voltage Electricity Flows: Evidence From Ontario, Canada, and New York State, USA"
+A,D,10.2139/ssrn.4534099,ephemerides,Higher-Order Composition of Short- and Long-Period Effects for Satellite Analytical Ephemeris Computation
+A,D,10.2139/ssrn.6999268,ml_traj,Depth-Fused Imitation Learning for Manipulator-Assisted Spacecraft Berthing
+A,D,10.1007/978-94-009-5398-7_54,cr3bp,The Restricted Elliptic Three-Body Problem for the Mass Parameter Equal to Zero
+A,O,10.21203/rs.3.rs-32148/v1,chem_prop,Performance and Emissions of a Premixed Combustion Engine Fueled by Methanol–Gasoline Blends
+A,D,10.2172/1394367,nuclear_prop,Technology Implementation Plan: Irradiation Testing and Qualification for Nuclear Thermal Propulsion Fuel
+A,O,10.1016/j.solener.2021.02.033,solar_irradiance,A deep learning model for intra-day forecasting of solar irradiance using satellite-based estimations in the vicinity of a PV power plant
+A,D,10.1016/j.jastp.2003.12.004,gcr_spe,"Evidence for a link between the flux of galactic cosmic rays and Earth's climate during the past 200,000 years"
+A,O,10.1134/s106377291506013x,perturbations,A third body as the origin of the orbital-period variations in the eclipsing binaries TW cas and BE Vul
+A,D,10.1139/p80-039,solar_wind,Correlation of high latitude tropospheric pressure with the structure of the interplanetary magnetic field
+B,O,10.1007/978-94-017-1667-3_2,symplectic,Symplectic geometry of plurisubharmonic functions
+B,M,10.1093/comjnl/12.2.166,rk_methods,Error estimates for Runge-Kutta type solutions to systems of ordinary differential equations
+B,M,10.18653/2026.emnlp-main.118,llm_rag,Retrieval-Augmented Generation with Retrieval-optimized TRA Structure
+B,O,10.32604/ee.2023.027416,porkchop,Thermodynamic Analysis and Optimization of the C3/MRC Liquefaction Process
+B,M,10.1109/access.2023.3302892,pinn,Data vs. Physics: The Apparent Pareto Front of Physics-Informed Neural Networks
+B,O,10.2139/ssrn.6772610,pinn,Physics-Informed Neural Networks for Semiconductor Devices: Analysis and Simulation of theVan Roosbroeck System
+B,O,10.1109/rweek.2016.7573300,terrain_mesh,Adapting level of detail in user interfaces for Cybersecurity operations
+B,O,10.1016/j.solener.2024.112463,solar_irradiance,All sky imaging-based short-term solar irradiance forecasting with Long Short-Term Memory networks
+B,O,10.1142/9789812702906_0008,ode_solvers,Positive solutions of a singular ordinary differential equation relevant in Mathematical Physics
+B,O,10.1016/j.neunet.2025.107825,pinn,Long-term simulation of physical and mechanical behaviors using curriculum-transfer-learning based physics-informed neural networks
+B,O,10.5194/egusphere-egu24-4939,weather_nwp,A Study on Correction Technique for Temporal Rainfall Distribution of Numerical Weather Prediction
+B,O,10.31274/cc-20261111-9,llm_rag,A hybrid static analysis and retrieval-augmented generation framework for ML code modernization
+B,O,10.1016/0029-5493(85)90049-4,aerothermo,Thermal-hydraulic assessment of high heat flux removal techniques for fusion applications
+B,O,10.3390/su172310584,hazard,Integrated Construction-Site Hazard Detection System Using AI Algorithms in Support of Sustainable Occupational Safety Management
+B,M,10.1007/s00521-022-07294-2,pinn,A novel meta-learning initialization method for physics-informed neural networks
+B,M,10.1007/bf02249938,rk_methods,Behandlung steifer Anfangswertprobleme gewöhnlicher Differentialgleichungen mit adaptiven Runge-Kutta-Methoden
+B,O,10.1007/s12273-025-1304-0,pinn,Measurement points sampling analysis for indoor airflow field reconstruction using physics-informed neural networks
+B,M,10.4018/979-8-3373-5017-2.ch003,llm_rag,Retrieval-Augmented Generation With Large Language Models
+B,O,10.1080/09544828.2026.2639936,llm_rag,Facilitating police equipment design via retrieval-augmented generation with knowledge graphs and small language models
+B,O,10.1002/2016jf003970,hazard,"Slope, grain size, and roughness controls on dry sediment transport and storage on steep hillslopes"
+B,O,10.1109/8.535387,orbit_prop,A higher order FDTD method for EM propagation in a collisionless cold plasma
+B,M,10.1007/978-3-642-58124-3_14,symplectic,Symplectic and Contact Geometry
+B,M,10.1145/3236367.3236380,openmp_mpi,Supporting MPI-distributed stream parallel patterns in GrPPI
+B,M,10.1007/s003710050036,terrain_mesh,Algorithms for rendering realistic terrain image sequences and their parallel implementation
+B,O,10.1109/i-smac61858.2024.10714627,navigation,VisiDriveNet: A Deep Learning Model for Enhanced Autonomous Navigation in Urban Environments
+B,M,10.18494/sam.2020.2973,dem,Digital Elevation Model Production Using Point Cloud Acquired by Unmanned Aerial Vehicles
+B,O,10.5220/0001083705430550,gravity_field,VIEW-BASED ROBOT LOCALIZATION USING ILLUMINATION-INVARIANT SPHERICAL HARMONICS DESCRIPTORS
+B,O,10.1016/0038-092x(87)90009-0,solar_irradiance,An anisotropic solar irradiance model for tilted surfaces and its comparison with selected engineering algorithms
+B,D,10.1109/gast67799.2026.11523260,anomaly,Data Driven Framework for Anomaly Detection and Inter Subsystem Correlation in CubeSat Telemetry
+B,M,10.1016/j.amc.2023.128488,symplectic,Strong backward error analysis of symplectic integrators for stochastic Hamiltonian systems
+B,O,10.1101/2020.11.02.364752,ref_frames,Proprioception Has Limited Influence on Tactile Reference Frame Selection
+B,O,10.2172/876229,solar_irradiance,Case Study of the Application of a Modified Method to Measure Global Solar Irradiance
+B,M,10.1063/1.4825719,rk_methods,A fourth order modified trigonometrically fitted symplectic Runge-Kutta-Nyström method
+B,M,10.1109/icassp49357.2023.10095778,neural_ode,Constrained Dynamical Neural ODE for Time Series Modelling: A Case Study on Continuous Emotion Prediction
+B,O,10.3390/agriengineering7010012,llm_rag,Enhancing Environmental Control in Broiler Production: Retrieval-Augmented Generation for Improved Decision-Making with Large Language Models
+B,O,10.1016/j.procs.2026.03.331,navigation,Autonomous Navigation and Crop Monitoring System of Robots in Smart Agriculture Based on Deep Learning
+B,M,10.2514/6.2025-3798,pinn,Hybrid Training of Physics-Informed Neural Networks with Approximate Supervision
+B,M,10.1145/3374905.3374907,fortran,"The diagnostic capability of the Cray, gfortran, Intel, Nag and Oracle Fortran compilers"
+B,O,10.1007/s44288-026-00678-0,hazard,"Site specific geotechnical investigation and slope stability assessment of the Mugling-Narayanghat highway corridor, central Nepal"
+B,O,10.31224/3171,direct_coll,Maximizing Ollie Height by Optimizing Control Strategy and Skateboard Geometry Using Direct Collocation

@@ -34,3 +34,14 @@
    surfaces (all hard gates pass both themes; light-mode contrast relief via direct labels).
 3. Checked in Chrome: data load, tooltip, keyboard navigation, tabs, command search, light/dark, no console errors.
    Fixed: red status dot on a zero FAIL count.
+
+## 2026-11-29 — Session 2: engine generality, environment, literature corpus
+1. Native SPK DAF type-2 reader (DE440s); gfortran 16.2 MinGW unformatted-read defect isolated (D-011), binary
+   I/O moved to C stdio. Per-body constants table; any planet pair in CLI/C API.
+2. U.S. Standard Atmosphere 1976 (0–86 km) from the scanned primary document; S = 110.4 K (D-013).
+   Drag coupled into Earth dynamics (co-rotating atmosphere). Static guard for bind(C) label/module clashes.
+3. Literature corpus to 2026-11-29. OpenAlex: page > 1 needs an API key (needs the user's e-mail; not sent),
+   then the keyless daily budget ran out (HTTP 429) after two topics. Switched discovery to Crossref
+   (relevance-ranked cursor paging, throttled, no checkpoint written on failure).
+   First pass 61,501 records; precision sample v1 exposed loose gates; gates revised and re-applied at merge
+   (48,397 records); sample v2: Tier A 40/40, Tier B 18/40 in scope.

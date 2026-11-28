@@ -23,6 +23,7 @@ Usage:
 from __future__ import annotations
 
 import csv
+import functools
 import difflib
 import json
 import re
@@ -80,6 +81,9 @@ TOPICS = [
     ("gpu_hpc", "computing", "GPU accelerated scientific computing simulation", [["gpu", "cuda", "graphics processing"], ["simulat", "comput", "numerical", "solver"]]),
     ("fortran", "computing", "Fortran scientific software parallel", [["fortran"]]),
     ("openmp_mpi", "computing", "OpenMP MPI parallel performance scientific", [["openmp", "mpi", "parallel computing", "high-performance computing", "high performance computing"]]),
+    ("space_software", "computing", "spacecraft trajectory design software tool mission analysis",
+     [["software", "toolkit", "library", "tool", "code", "framework", "package"],
+      ["trajector", "orbit", "mission", "spacecraft", "astrodynam", "ephemer", "spice", "gmat"]]),
     ("sci_software", "computing", "astrodynamics software open source library", [["software", "toolkit", "library", "framework", "tool"], ["astrodynamic", "orbit", "mission analysis", "spacecraft", "space mission", "trajectory"]]),
     ("sci_vis", "computing", "scientific visualization 3D rendering", [["visualization", "visualisation", "rendering", "virtual reality"], ["scientific", "space", "planet", "orbit", "terrain", "astronom"]]),
     # ---------------- propulsion & vehicles
@@ -101,6 +105,8 @@ TOPICS = [
     ("mars_climate", "environment", "Mars climate seasonal cycle", [["mars", "martian"], ["climate", "season", "polar", "ice", "frost", "water cycle", "co2"]]),
     ("mars_dust", "environment", "Mars dust storm dust devil aerosol", [["dust", "aerosol", "dust devil", "opacity", "optical depth"], ["mars", "martian"]]),
     ("mars_wind", "environment", "Mars winds boundary layer meteorology", [["wind", "meteorolog", "boundary layer", "pressure", "weather"], ["mars", "martian"]]),
+    ("mars_meteo_obs", "environment", "Mars surface meteorology lander rover measurements pressure temperature wind",
+     [["mars", "martian"], ["meteorolog", "wind", "pressure", "temperature", "weather", "boundary layer"]]),
     ("mars_mcd_gram", "environment", "Mars Climate Database Mars-GRAM engineering model", [["climate database", "mars-gram", "marsgram", "mars gram", "mcd"]]),
     # ---------------- Earth environment
     ("earth_atm_models", "environment", "atmospheric density model thermosphere satellite drag", [["thermospher", "atmospheric density", "density model", "upper atmosphere", "satellite drag", "nrlmsis", "msis", "jacchia", "dtm"]]),
@@ -138,6 +144,66 @@ TOPICS = [
 ]
 
 SELECT = "id,doi,display_name,publication_date,cited_by_count,open_access,primary_location,authorships,type"
+
+# Tier A = the title itself names a space, planetary, aerospace or orbital subject; Tier B = method or
+# environment papers whose title does not (often relevant methods, sometimes off-domain applications).
+TIER_A_TERMS = (
+    "space", "orbit", "spacecraft", "satellite", "planet", "mars", "martian", "lunar", "moon", "venus", "jupiter",
+    "saturn", "asteroid", "comet", "rocket", "launch", "trajector", "interplanetary", "heliospher",
+    "solar wind", "astrodynam", "astronaut", "rover", "lander", "landing", "re-entry", "reentry",
+    "hypersonic", "aerocapture", "aerobrak", "thruster", "propulsion", "ephemer", "celestial", "geodes", "cubesat",
+    "smallsat", "small satellite", "hermean", "atmospheric entry", "entry vehicle", "entry, descent", "space mission",
+    "mission design", "mission analysis", "attitude control", "attitude determination", "attitude estimation",
+    "gravity field", "thermospher", "ionospher", "magnetospher", "cosmic ray", "solar energetic", "solar particle",
+    "crater", "regolith", "mola", "hirise", "deep space", "cislunar", "three-body", "n-body", "kepler", "lambert",
+    "gravity assist", "flyby", "fly-by", "aerospace", "atmospheric density", "upper atmosphere",
+    "orbital debris", "space debris", "meteoroid", "solar sail", "parachute", "retropropulsion", "heat shield",
+)
+SPACE_CTX = list(TIER_A_TERMS)
+_G = {k: g for k, _, _, g in TOPICS}
+# Gate revisions after the first precision sample (docs/research/corpus/PRECISION_SAMPLE_v1.csv, 2026-11-29):
+# generic or substring-unsafe keys let off-domain titles through (quantum many-body, tactile reference frames,
+# hyperbolic-plane geometry, landslide debris, PV irradiance forecasting, ...). Applied topics now also need a
+# space/aerospace context term. Gates are re-applied in merge(), so revisions take effect without re-harvesting.
+REVISED_GATES = {
+    "lambert": [["lambert"], ["problem", "orbit", "transfer", "trajector", "two-point", "boundary value",
+                              "rendezvous", "targeting", "intercept"]],
+    "kepler_eq": [["kepler"], ["equation", "orbit", "propagat", "anomaly", "two-body", "universal variable",
+                               "elliptic", "hyperbolic"]],
+    "perturbations": [_G["perturbations"][0], ["orbit", "satellite", "spacecraft", "celestial", "planet", "asteroid",
+                                               "lunar", "trajector", "geopotential", "ephemer"]],
+    "nbody": [["n-body", "three-body", "3-body"], ["gravit", "orbit", "celestial", "planet", "astro", "solar system",
+                                                   "star", "galax", "kepler", "integrat"]],
+    "cr3bp": [["three-body", "3-body", "cr3bp", "halo orbit", "lyapunov orbit", "libration"],
+              ["orbit", "restricted", "libration", "lagrang", "earth-moon", "sun-earth", "spacecraft", "trajector",
+               "periodic", "celestial", "cr3bp"]],
+    "direct_coll": [_G["direct_coll"][0], ["trajector", "optimal control", "orbit", "spacecraft", "mission", "launch",
+                                           "ascent", "entry", "landing", "rocket", "thrust", "space"]],
+    "porkchop": [_G["porkchop"][0], SPACE_CTX],
+    "bplane": [["b-plane", "b plane", "hyperbolic", "approach", "targeting", "flyby", "fly-by", "encounter"],
+               SPACE_CTX + ["arrival"]],
+    "ref_frames": [_G["ref_frames"][0], SPACE_CTX + ["astronom", "geodes", "vlbi", "gnss", "gps", "pulsar", "star"]],
+    "gravity_field": [_G["gravity_field"][0], SPACE_CTX + ["earth", "grace", "goce", "gravimetr"]],
+    "rk_methods": [["runge-kutta", "runge kutta", "dormand"]],
+    "optimization_nlp": [_G["optimization_nlp"][0], SPACE_CTX + ["trajector"]],
+    "launch_vehicles": [_G["launch_vehicles"][0], SPACE_CTX],
+    "aerothermo": [_G["aerothermo"][0], SPACE_CTX],
+    "parachute": [_G["parachute"][0], SPACE_CTX + ["supersonic", "drop test"]],
+    "earth_atm_models": [[k for k in _G["earth_atm_models"][0] if k != "density model"]],
+    "hazard": [_G["hazard"][0], SPACE_CTX],
+    "micrometeoroid": [_G["micrometeoroid"][0], [k for k in SPACE_CTX if "debris" not in k] + ["leo", "geo"]],
+    "solar_irradiance": [_G["solar_irradiance"][0], SPACE_CTX + ["top of atmosphere", "total solar", "solar cycle",
+                                                                 "solar variability", "spectral irradiance"]],
+    "weather_nwp": [_G["weather_nwp"][0], ["launch", "rocket", "aviation", "aerospace", "upper-air", "upper air",
+                                           "stratospher", "mesospher", "wind profile", "mars", "martian", "planet",
+                                           "space"]],
+    "data_assim": [_G["data_assim"][0], ["atmospher", "weather", "climate", "wind", "ionospher", "thermospher", "mars",
+                                         "martian", "planet", "space", "orbit", "satellite"]],
+    "llm_rag": [_G["llm_rag"][0], ["scientific", "science", "engineering", "technical", "simulation", "physics", "code",
+                                   "software", "aerospace", "space", "literature"]],
+}
+TOPICS = [(k, d, q, REVISED_GATES.get(k, g)) for k, d, q, g in TOPICS]
+GATES = {k: g for k, _, _, g in TOPICS}
 
 
 class QuotaExhausted(RuntimeError):
@@ -214,11 +280,21 @@ def norm_title(t: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", (t or "").lower()).strip()
 
 
+@functools.lru_cache(maxsize=None)
+def _word_re(k: str) -> re.Pattern:
+    return re.compile(r"\b" + re.escape(k) + r"(?:s|es)?\b")
+
+
+def kw_in(k: str, t: str) -> bool:
+    """Keys of <= 4 characters match whole words only ('dem' must not hit 'academic', 'mpi' not 'empirical')."""
+    return bool(_word_re(k).search(t)) if len(k) <= 4 else k in t
+
+
 def gate(title: str, groups) -> list[str] | None:
     t = (title or "").lower()
     hits = []
     for g in groups:
-        m = [k for k in g if k in t]
+        m = [k for k in g if kw_in(k, t)]
         if not m:
             return None
         hits.append(m[0])
@@ -285,6 +361,10 @@ def merge() -> list[dict]:
             doi, nt = r["doi"], norm_title(r["title"])
             if not doi or len(nt) < 8:
                 continue
+            hits = gate(re.sub(r"<[^>]+>", "", r["title"]), GATES.get(r["topic"], [[""]]))
+            if hits is None:                 # fails the current (possibly revised) gate
+                continue
+            r = dict(r, matched="|".join(hits))
             if doi in by_doi:
                 e = by_doi[doi]
                 if r["topic"] not in e["topics"].split("|"):
@@ -347,14 +427,21 @@ def report() -> None:
     recs = merge()
     vfile = CK / "_crossref.json"
     done = json.loads(vfile.read_text(encoding="utf-8")) if vfile.exists() else {}
+    notice = re.compile(r"^\s*(retraction|retracted|erratum|errata|correction|corrigendum|expression of concern|"
+                        r"withdrawn|withdrawal|editorial)\b", re.I)
     for r in recs:
         r["crossref"] = done.get(r["doi"], "unchecked")
-    recs.sort(key=lambda r: (r["domains"].split("|")[0], r["publication_date"]), reverse=False)
+        r["title"] = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", r["title"])).strip()   # JATS tags in titles
+        if notice.match(r["title"]):
+            r["crossref"] = "excluded-notice"            # retraction/erratum/correction notices are not papers
+        t = r["title"].lower()
+        r["tier"] = "A" if any(kw_in(k, t) for k in TIER_A_TERMS) else "B"
+    recs.sort(key=lambda r: (r["tier"], r["domains"].split("|")[0], r["publication_date"]), reverse=False)
     OUT.mkdir(parents=True, exist_ok=True)
     for r in recs:
         r.setdefault("source", "openalex")
     fields = ["doi", "title", "first_author", "n_authors", "publication_date", "venue", "type", "cited_by", "oa",
-              "domains", "topics", "matched", "window", "source", "crossref", "openalex"]
+              "tier", "domains", "topics", "matched", "window", "source", "crossref", "openalex"]
     with (OUT / "LITERATURE_CORPUS.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         w.writeheader(); w.writerows(recs)
@@ -368,9 +455,13 @@ def report() -> None:
     for f in CK.glob("*.json"):
         if not f.name.startswith("_"):
             d = json.loads(f.read_text(encoding="utf-8")); screened[d["key"]] = d["screened"]
+    tier = Counter(r["tier"] for r in ver)
+    tier_win = Counter((r["tier"], r["window"]) for r in ver)
     summary = {"generated": time.strftime("%Y-%m-%d"), "date_max": DATE_MAX, "queries": len(TOPICS),
                "screened": sum(screened.values()), "unique_records": len(recs), "crossref_status": dict(st),
-               "verified": len(ver), "verified_by_window": dict(by_win), "verified_by_domain": dict(by_dom),
+               "verified": len(ver), "verified_by_tier": dict(tier),
+               "verified_by_tier_window": {f"{a}/{b}": n for (a, b), n in sorted(tier_win.items())},
+               "verified_by_window": dict(by_win), "verified_by_domain": dict(by_dom),
                "verified_by_topic": dict(by_top), "verified_by_year": dict(sorted(years.items())),
                "open_access_verified": sum(1 for r in ver if r["oa"] not in ("", "closed"))}
     (OUT / "corpus_summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")

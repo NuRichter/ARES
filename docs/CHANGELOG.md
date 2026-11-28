@@ -10,6 +10,9 @@
 * U.S. Standard Atmosphere 1976 (0–86 km): `ares_atm_ussa76`, `ares atm`, `ares_atm_ussa76_eval`,
   `ares.atmosphere_ussa76`; `val_atmosphere` (29 checks); `docs/ENVIRONMENTAL_MODELS.md`.
 * `tools/literature_corpus.py` (OpenAlex/Crossref corpus) and `docs/research/ALGORITHM_COMPARISON.md`.
+* Literature discovery corpus up to 2026-11-29: 48,397 DOI-registry records from 84 queries (167,600 screened);
+  ≈ 39,500 estimated in scope from two judged precision samples; post-cutoff 2026-11-22..29 reported
+  separately (36). `docs/research/corpus/`.
 * Static guard `tests/python/test_binding_labels.py`.
 * `earth_drag_t`: Earth gravity + drag in a co-rotating USSA-1976 atmosphere; `val_drag` (5 checks).
 ### Changed

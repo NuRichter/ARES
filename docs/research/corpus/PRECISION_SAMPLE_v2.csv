@@ -1,0 +1,81 @@
+tier,judgement,doi,topic,title
+A,D,10.2514/6.1964-395,orbit_det,Orbit determination accuracies using systematic error adjustments
+A,D,10.1109/tcst.2012.2202664,landing,Guidance and Control for Planetary Landing: Flatness-Based Approach
+A,D,10.2514/6.iac-06-d2.6.02,launch_vehicles,NASA Crew Launch Vehicle Flight Test Options
+A,D,10.1109/ingarss61818.2024.10984372,interplanetary,Radar based Velocity meter digital hardware for Interplanetary landing mission
+A,D,10.1007/s12346-014-0112-1,cr3bp,Symmetric Periodic Orbits and Schubart Orbits in The Charged Collinear Three-Body Problem
+A,D,10.1088/0004-637x/783/2/65,solar_wind,PLASMA β SCALING OF ANISOTROPIC MAGNETIC FIELD FLUCTUATIONS IN THE SOLAR WIND FLUX TUBE
+A,D,10.1016/j.icarus.2020.114200,hazard,An estimate of convective vortex activity at the InSight landing site on Mars
+A,D,10.2514/6.1982-1873,lowthrust,Nodal crossing changes for sun synchronous satellites with solar electric propulsion
+A,D,10.2514/6.1999-4800,hypersonic,MHD power extraction from cold hypersonic air flow with external ionizers
+A,D,10.1109/aero63441.2025.11068538,orbit_prop,An N-Observation Modification to Gooding's Method for Initial Orbit Determination
+A,D,10.1155/2021/2734230,launch_vehicles,Fuel-Optimal Ascent Trajectory Problem for Launch Vehicle via Theory of Functional Connections
+A,D,10.1029/ja083ia04p01413,solar_wind,Interplanetary scintillation measurements of the electron density power spectrum in the solar wind
+A,D,10.64861/kqmt8564,space_weather,The Los Alamos Dynamic Radiation Environment Assimilation Model (DREAM) for Space Weather Specification and Forecasting
+A,D,10.2478/auom-2014-0039,perturbations,Effects Of Direct And Indirect Solar Radiation Pressure In Orbital Parameters Of GPS Satelittes
+A,D,10.64628/aa.q7r79fhkq,outer_planets,Mission over: the final countdown to Cassini’s fatal plunge into Saturn
+A,D,10.2514/6.1982-1944,elec_prop,A review of studies on ion thruster beam and charge-exchange plasmas
+A,D,10.2514/6.1967-615,porkchop,A computer simulation of the orbital launch window problem
+A,D,10.1016/s0094-5765(98)00175-1,orbit_prop,A method for solar sailing in a low earth orbit
+A,D,10.1029/rs005i002p00373,mars_atm,First Results of the Mariner‐6 Radio Occultation Measurement of the Lower Atmosphere of Mars
+A,D,10.1016/j.pss.2012.04.010,asteroid_missions,Stability and evolution of orbits around the binary asteroid 175706 (1996 FG3): Implications for the MarcoPolo-R mission
+A,D,10.1007/bf00113988,cr3bp,The zero velocity surfaces in the photogravitational restricted three-body problem
+A,D,10.1088/1742-6596/1925/1/012018,cr3bp,Nonlinear stability analysis of a collinear libration point in the planar circular restricted photogravitational three-body problem
+A,D,10.2514/6.1990-1491,hypersonic,A numerical study of viscous shock-on-shock hypersonic flows with a modified Steger-Warming flux split scheme
+A,D,10.1016/j.asr.2013.10.025,ionosphere,The impact of spherical symmetry assumption on radio occultation data inversion in the ionosphere: An assessment study
+A,D,10.1016/b978-012088589-3/50019-0,mars_atm,Mars Atmosphere: History and Surface Interactions
+A,D,10.2514/6.2002-4508,mars_missions,Demonstration of Integrated Trajectory/Aerothermal/TPS Sizing Design Tools For Mars Smart Lander
+A,D,10.2514/3.10861,micrometeoroid,Spacecraft wall design for increased protection against penetration by orbital debris impacts
+A,D,10.3390/aerospace11100805,sc_thermal,The 3Cat-4 Spacecraft Thermal Analysis and Thermal Vacuum Test Campaign Results
+A,D,10.2514/3.23881,chem_prop,Combustion performance of bipropellant liquid rocket engine combustors with fuel-impingement cooling
+A,D,10.2514/6.2013-5021,landing,High-precision landing guidance for Mars: design and system MDO
+A,D,10.2514/6.1967-708,elec_prop,Mission analysis for interplanetary vehicles with solar electric propulsion
+A,D,10.1002/asna.18680702104,ephemerides,Ephemeris of Thalia for the opposition in 1869
+A,D,10.2514/6.1969-252,elec_prop,Spacecraft design for multipurpose solar electric propulsion missions
+A,D,10.1051/swsc/2025019,ionosphere,Assimilation of the total electron content obtained from GNSS to a model of the ionosphere using a hierarchical Bayesian network
+A,D,10.2514/6.1975-344,elec_prop,Thermal analytical model of a 30 cm mercury ion thruster
+A,D,10.1016/0265-9646(90)90065-6,micrometeoroid,"Orbital sprawl, space debris and the geostationary ring"
+A,D,10.1007/bf01230711,cr3bp,Periodic solutions about the ?out of plane? equilibrium points in the photogravitational restricted three-body problem
+A,M,10.1016/0098-3004(94)90078-7,dem,Incorporation of a digital elevation model derived from stereoscopic satellite imagery in automated terrain analysis
+A,D,10.1109/icalt52272.2021.00128,gravity_assist,Gravity Assist: An Immersive and Interactive Visualization
+A,D,10.2514/8.6643,chem_prop,Low-Frequency Combustion Stability of Liquid Rocket Motor with Different Nozzles
+B,M,10.1016/j.neucom.2024.128352,pinn,Physical activation functions (PAFs): An approach for more efficient induction of physics into physics-informed neural networks (PINNs)
+B,O,10.21236/ada247553,orbit_prop,Wave Propagation in Laterally Varying Media: A Model Expansion Method
+B,O,10.1145/3242840.3242848,gpu_hpc,Efficient Bioinformatics Computations through GPU Accelerated Web Services
+B,O,10.2139/ssrn.7067714,pinn,FRAME-PINN: A Software Framework for Structural Diagnostics in Physics-Informed Neural Networks
+B,M,10.1371/journal.pone.0215054,symplectic,Numerical simulations for the Toda lattices Hamiltonian system: Higher order symplectic illustrative perspective
+B,O,10.1111/str.12431,pinn,Calibrating constitutive models with full‐field data via physics informed neural networks
+B,O,10.1109/icuas57906.2023.10155998,navigation,Visual Navigation based on Deep Semantic Cues for Real-Time Autonomous Power Line Inspection
+B,D,10.1016/j.actaastro.2009.05.013,lowthrust,Optimization of low-thrust many-revolution transfers and Lyapunov-based guidance
+B,M,10.1007/bf02241897,rk_methods,Runge-Kutta integration algorithms with built-in estimates of the accumulated truncation error
+B,O,10.1063/5.0232852,pinn,Physics-informed neural networks for inversion of river flow and geometry with shallow water model
+B,D,10.1364/ao.58.006182,solar_irradiance,Solar autocalibrating XUV-IR spectrometer system (SOLACER) for the measurement of solar spectral irradiance
+B,O,10.2139/ssrn.6509825,pinn,Coupled Physics-Informed Neural Networks for Thermal Assessment of a Phase Change Material-Based Battery Pack Under High Discharge Rates
+B,D,10.2514/6.1969-433,lowthrust,Low-thrust solid and hybrid system analyses
+B,M,10.3390/rs11151767,dem,Accuracy of the TanDEM-X Digital Elevation Model for Coastal Geomorphological Studies in Patagonia (South Argentina)
+B,O,10.2139/ssrn.6910412,pinn,A physics-informed neural networks-based kinematic formulation for limit analysis
+B,M,10.4028/www.scientific.net/amr.179-180.64,ode_solvers,High Accuracy Computational Method for Ordinary Differential Equation with Two Small Parameters
+B,O,10.1515/9781400883905-008,symplectic,Chapter VI. The Symplectic Group
+B,M,10.1016/j.simpat.2025.103181,gpu_hpc,GPU-accelerated cloud computing services and performance evaluation
+B,O,10.1002/nme.1620180515,ode_solvers,"Ordinary differential equations, H. Rama Mohana Rao, Edward Arnold, 1981"
+B,O,10.1243/146808705x7338,orbit_prop,Development of a three-dimensional knock simulation method incorporating a high-accuracy flame propagation model
+B,M,10.1016/0898-1221(96)00032-6,ode_solvers,Least square approximation of a nonlinear ordinary differential equation
+B,M,10.1166/jctn.2015.4408,openmp_mpi,Research of Three-Dimensional Dendritic Growth Using Phase-Field Method Based on MPI + OpenMP
+B,O,10.1115/ices2006-1377,chem_prop,Modeling the Performance of a Turbo-Charged S.I. Natural Gas Engine With Cooled EGR
+B,M,10.2172/5155074,shielding,"Bibliography, subject index, and author index of the literature examined by the Radiation Shielding Information Center (Reactor and Weapons Radiation Shielding). [1973--1976]"
+B,M,10.1007/bf02238797,rk_methods,Global stability analysis of the Runge-Kutta methods for volterra integral and integro-differential equations with degenerate kernels
+B,O,10.1109/cac48633.2019.8997292,navigation,Mapless Navigation for Autonomous Robots: A Deep Reinforcement Learning Approach
+B,O,10.1134/s0012266123010111,ode_solvers,On a Nonlinear Second-Order Ordinary Differential Equation
+B,M,10.15372/aoo20200807,turbulence,Wind temperature probing in the atmospheric boundary layer in the coastal area of Lake Baikal. II. Atmospheric waves and wind turbulence
+B,O,10.1109/aann66429.2025.11257660,pinn,Parameter Identification Algorithm for the FitzHugh-Nagumo Neuron Model Based on Physics-Informed Neural Networks
+B,M,10.1109/wcica.2008.4593189,terrain_mesh,Large-scale terrain rendering using strip masks of terrain blocks
+B,M,10.23919/ccc63176.2024.10662626,pinn,System Stabilization of PDEs using Physics-Informed Neural Networks (PINNs)
+B,O,10.22360/springsim.2016.hpc.031,openmp_mpi,SPIDAL Java: High Performance Data Analytics with Java and MPI on Large Multicore HPC Clusters
+B,O,10.1007/978-1-4613-8448-9_21,symplectic,Identical Maslov Indices from Different Symplectic Structures
+B,O,10.2991/jnmp.1995.2.3-4.7,symplectic,Symplectic Symmetries of Hamiltonian Systems
+B,O,10.1109/icra.2018.8460646,navigation,A Deep Learning Based Behavioral Approach to Indoor Autonomous Navigation
+B,O,10.1016/j.coldregions.2020.103218,dem,"Evaluation of the sensitivity of hydraulic model parameters, boundary conditions and digital elevation models on ice-jam flood delineation"
+B,M,10.1002/j.2161-4296.2010.tb01775.x,navigation,Autonomous Airborne Video-Aided Navigation
+B,O,10.2166/hydro.2014.137,dem,Effects of digital elevation model resolution on topography-based runoff simulation under uncertainty
+B,O,10.19206/ce-235779,chem_prop,Numerical analysis of the impact of injection rate shape at injection pressures up to 350 MPa on the performance and emissions of a diesel engine
+B,M,10.2139/ssrn.7163763,surrogate,Artificial Neural Network Surrogate Modeling and Evolutionary Optimization for Multi-Objective Control of Electric Vehicle Battery Thermal Management Systems

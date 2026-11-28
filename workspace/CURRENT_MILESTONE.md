@@ -28,7 +28,7 @@ Side deliverable: web demo in `demo/` (static, engine-computed data), deployed o
 | Spec § | Area | Status |
 |---|---|---|
 | 2 | Environment audit | ✅ docs/ENVIRONMENT_AUDIT.md · ⬜ resource profiles Eco/Balanced/Performance/HPC |
-| 3 | Research 500 refs (300+200, ≥100 recent) | 🔶 515 metadata-verified; full-text review pending · ⬜ PLANETARY_ENVIRONMENT_REVIEW.md, ALGORITHM_COMPARISON.md |
+| 3 | Research 500 refs (300+200, ≥100 recent) | 🔶 515 metadata-verified curated refs; full-text review pending · ✅ ALGORITHM_COMPARISON.md · ✅ discovery corpus 48,397 records to 2026-11-29 (docs/research/corpus/, ≈ 39,500 in scope, 3,893 in the recent window) · ⬜ PLANETARY_ENVIRONMENT_REVIEW.md |
 | 4 | Software study | 🔶 licence audit done; architecture study pending; SPICE-compatible SPK reader done |
 | 5 | Architecture (Fortran core, Python orchestration, C ABI) | ✅ core + C ABI + ctypes · ⬜ FastAPI/SQLite/HDF5 backend |
 | 6 | Fortran engine | 🔶 Kepler, Lambert, RK4/DP54/DOP853, n-body, SPK, transfer · ⬜ symplectic/Gauss–Legendre, CR3BP, Hohmann helper, gravity assist, B-plane, J2+, rocket eq./finite burns/staging, TCM, MOI, EDL |

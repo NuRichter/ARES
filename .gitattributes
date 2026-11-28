@@ -1,4 +1,5 @@
-# Keep downloaded datasets byte-exact (sha256 recorded in docs/research/DATASET_CATALOG.md)
-data/** -text
 # Sources and docs: normalise to LF in the repository
 * text=auto
+# Keep downloaded datasets byte-exact (sha256 recorded in docs/research/DATASET_CATALOG.md).
+# Must come after the catch-all: in .gitattributes the last matching line wins.
+data/** -text

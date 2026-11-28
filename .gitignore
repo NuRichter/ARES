@@ -15,3 +15,4 @@ tests/reports/*.json
 .vercel
 .env*
 data/ephemeris/kernels/
+workspace/CHECKPOINTS/literature/

@@ -1,0 +1,12 @@
+build/
+build-*/
+*.mod
+*.o
+*.obj
+*.exe
+*.dll
+*.a
+__pycache__/
+*.pyc
+tests/reports/*.json
+/porkchop*.csv

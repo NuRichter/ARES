@@ -1,0 +1,89 @@
+[
+  {
+    "key": "izzo2015",
+    "doi": "10.1007/s10569-014-9587-y",
+    "ok": true,
+    "error": null
+  },
+  {
+    "key": "park2021",
+    "doi": "10.3847/1538-3881/abd414",
+    "ok": true,
+    "error": null
+  },
+  {
+    "key": "archinal2018",
+    "doi": "10.1007/s10569-017-9805-5",
+    "ok": true,
+    "error": null
+  },
+  {
+    "key": "dormand1980",
+    "doi": "10.1016/0771-050X(80)90013-3",
+    "ok": true,
+    "error": null
+  },
+  {
+    "key": "nelder1965",
+    "doi": "10.1093/comjnl/7.4.308",
+    "ok": true,
+    "error": null
+  },
+  {
+    "key": "fliegel1968",
+    "doi": "10.1145/364096.364097",
+    "ok": true,
+    "error": null
+  },
+  {
+    "key": "conway1986",
+    "doi": "10.1007/BF01230852",
+    "ok": true,
+    "error": null
+  },
+  {
+    "key": "burke2010",
+    "ok": true,
+    "method": "official-url"
+  },
+  {
+    "key": "standish_approx",
+    "ok": true,
+    "method": "official-url"
+  },
+  {
+    "key": "jpl_horizons",
+    "ok": true,
+    "method": "official-url"
+  },
+  {
+    "key": "jpl_astro_par",
+    "ok": true,
+    "method": "official-url"
+  },
+  {
+    "key": "jpl_phys_par",
+    "ok": true,
+    "method": "official-url"
+  },
+  {
+    "key": "iers_leap",
+    "ok": true,
+    "method": "official-url"
+  },
+  {
+    "key": "ula_m2020",
+    "ok": true,
+    "method": "official-url"
+  },
+  {
+    "key": "hairer1993",
+    "ok": true,
+    "method": "crossref"
+  },
+  {
+    "key": "scipy2020",
+    "ok": true,
+    "method": "crossref"
+  }
+]

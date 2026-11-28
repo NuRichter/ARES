@@ -1,0 +1,10 @@
+#!/bin/sh
+# ARES commit-msg hook: the repository owner requires that no AI-tool attribution appears in
+# commits (GitHub derives Contributors from authors and Co-authored-by trailers).
+msg_file="$1"
+if grep -qiE 'co-authored-by|claude|anthropic|generated with' "$msg_file"; then
+  echo "commit-msg: rejected - message contains an AI/co-author attribution line:" >&2
+  grep -niE 'co-authored-by|claude|anthropic|generated with' "$msg_file" >&2
+  exit 1
+fi
+exit 0

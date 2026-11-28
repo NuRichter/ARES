@@ -1,0 +1,21 @@
+#!/bin/sh
+# ARES pre-commit hook: verify every commit.
+#  1. author/committer identity must not be an AI tool
+#  2. no build output staged
+#  3. incremental build + full Fortran test suite + Python binding/SciPy tests must pass
+# Skip only in an emergency with: git commit --no-verify  (then run tools/verify.sh manually)
+set -e
+
+ident="$(git var GIT_AUTHOR_IDENT) $(git var GIT_COMMITTER_IDENT)"
+if echo "$ident" | grep -qiE 'claude|anthropic'; then
+  echo "pre-commit: rejected - author/committer identity looks like an AI tool: $ident" >&2
+  exit 1
+fi
+
+if git diff --cached --name-only | grep -qE '^build/|\.(exe|dll|obj|o|mod|a)$'; then
+  echo "pre-commit: rejected - build artefacts are staged" >&2
+  exit 1
+fi
+
+root="$(git rev-parse --show-toplevel)"
+sh "$root/tools/verify.sh"

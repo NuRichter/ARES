@@ -23,3 +23,6 @@ Tests read data via `ARES_DATA_DIR` (CTest sets it to `<repo>/data`).
 
 Long-running experiments: none in progress; `workspace/CHECKPOINTS/` will hold resumable state when ML
 training starts.
+
+Per-commit verification: `git config core.hooksPath .githooks` enables `.githooks/pre-commit`
+(runs `sh tools/verify.sh`: build + 7 CTest suites + Python suite) and `.githooks/commit-msg`.

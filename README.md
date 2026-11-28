@@ -24,6 +24,13 @@ ctest --test-dir build
 python -I -m unittest discover -s tests/python -v
 ```
 
+Enable the per-commit verification hooks once per clone (build + all tests before every commit,
+rejects AI/co-author attribution lines):
+
+```
+git config core.hooksPath .githooks
+```
+
 ## Examples
 
 ```

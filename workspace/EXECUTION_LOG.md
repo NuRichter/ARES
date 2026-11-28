@@ -17,7 +17,7 @@
 8. Final state: 149 PASS / 0 FAIL / 14 WARNING / 9 NOT VALIDATED.
 9. Porkchop benchmark: 2.42e6 transfers/s (1 thread) → 1.87e7 (12 threads); CLI writer 13.3 s → 5.5 s.
 10. 16 references verified (Crossref + official URLs).
-11. Repository initialised; pushed to GitHub (private) per user instruction.
+11. Repository initialised; pushed to GitHub per user instruction (created private, switched to public on request).
 
 ## 2026-11-28 — Session 1 (cont.): M2a research block
 1. MIT licence added (user decision).
@@ -27,3 +27,10 @@
    Blender and a GMAT mirror refused automated fetch (403) and are recorded as not accessed.
 4. Reference harvest (OpenAlex search, title gate, Crossref re-verification): main pass 478 + top-up 21;
    15 Crossref mismatches excluded. Totals: 515 unique; 108 recent general; 200 environmental.
+
+## 2026-11-28 — Web demo
+1. `demo/tools/build_demo_data.py` computes all demo data with the engine via the Python binding (~1 s).
+2. Static page `demo/web/` (HTML/CSS/JS, no framework). Palette validated with the dataviz validator on the ARES
+   surfaces (all hard gates pass both themes; light-mode contrast relief via direct labels).
+3. Checked in Chrome: data load, tooltip, keyboard navigation, tabs, command search, light/dark, no console errors.
+   Fixed: red status dot on a zero FAIL count.

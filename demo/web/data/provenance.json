@@ -1,0 +1,23 @@
+{
+ "engine": "ARES 0.1.0-dev (Fortran 2018 core via C ABI)",
+ "git_commit": "9865444",
+ "built_utc": "2026-11-28T14:54Z",
+ "sources": [
+  {
+   "name": "JPL Horizons (DE441)",
+   "url": "https://ssd.jpl.nasa.gov/horizons/"
+  },
+  {
+   "name": "NASA/TM-2010-216764",
+   "url": "https://ntrs.nasa.gov/citations/20100037210"
+  },
+  {
+   "name": "IERS Bulletin C leap seconds",
+   "url": "https://hpiers.obspm.fr/iers/bul/bulc/Leap_Second.dat"
+  },
+  {
+   "name": "Izzo (2015) Lambert solver",
+   "url": "https://doi.org/10.1007/s10569-014-9587-y"
+  }
+ ]
+}

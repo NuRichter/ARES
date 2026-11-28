@@ -1,0 +1,60 @@
+{
+ "suites": [
+  {
+   "suite": "scn_lambert_battery",
+   "PASS": 25,
+   "FAIL": 0,
+   "WARNING": 0,
+   "NOT_VALIDATED": 0
+  },
+  {
+   "suite": "test_capi_scipy",
+   "PASS": 16,
+   "FAIL": 0,
+   "WARNING": 0,
+   "NOT_VALIDATED": 0
+  },
+  {
+   "suite": "test_kepler",
+   "PASS": 15,
+   "FAIL": 0,
+   "WARNING": 1,
+   "NOT_VALIDATED": 0
+  },
+  {
+   "suite": "test_lambert",
+   "PASS": 13,
+   "FAIL": 0,
+   "WARNING": 0,
+   "NOT_VALIDATED": 0
+  },
+  {
+   "suite": "test_ode",
+   "PASS": 11,
+   "FAIL": 0,
+   "WARNING": 0,
+   "NOT_VALIDATED": 0
+  },
+  {
+   "suite": "test_time",
+   "PASS": 12,
+   "FAIL": 0,
+   "WARNING": 0,
+   "NOT_VALIDATED": 0
+  },
+  {
+   "suite": "val_earth_mars",
+   "PASS": 31,
+   "FAIL": 0,
+   "WARNING": 2,
+   "NOT_VALIDATED": 3
+  },
+  {
+   "suite": "val_ephemeris",
+   "PASS": 26,
+   "FAIL": 0,
+   "WARNING": 11,
+   "NOT_VALIDATED": 6
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARES Mission Analysis Demo</title>
+<meta name="description" content="ARES by NuRichter: Earth-to-Mars ballistic transfer analysis computed by the native Fortran engine and validated against NASA/TM-2010-216764.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/ares.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="brand"><span class="wordmark">ARES</span><span class="sub">by NuRichter · Mission Analysis Demo</span></div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-mission" aria-controls="view-mission" aria-selected="true">Mission 2026</button>
+    <button role="tab" id="tab-opps" aria-controls="view-opps" aria-selected="false">Opportunities 2026–2043</button>
+    <button role="tab" id="tab-valid" aria-controls="view-valid" aria-selected="false">Validation</button>
+    <button role="tab" id="tab-prov" aria-controls="view-prov" aria-selected="false">Data &amp; provenance</button>
+  </nav>
+  <div class="tools">
+    <button class="btn" id="cmd-open" title="Search commands (Ctrl+K)">Search <kbd>Ctrl K</kbd></button>
+    <button class="btn" id="theme-toggle" aria-pressed="false">Theme: <span id="theme-name">system</span></button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ================= MISSION ================= -->
+  <section id="view-mission" role="tabpanel" aria-labelledby="tab-mission" class="view">
+    <div class="mission-grid">
+      <aside class="panel" aria-label="Mission definition">
+        <h2>Mission sequence</h2>
+        <ol class="sequence">
+          <li><span class="step-name">Departure · Earth</span><span class="step-detail">Impulsive escape from a 200 km circular parking orbit</span></li>
+          <li><span class="step-name">Cruise · heliocentric</span><span class="step-detail">Ballistic Lambert arc (Izzo 2015), Sun point mass</span></li>
+          <li><span class="step-name">Arrival · Mars</span><span class="step-detail">Impulsive capture into a 400 km circular orbit</span></li>
+        </ol>
+        <h2>Model</h2>
+        <dl class="kv">
+          <dt>Ephemeris</dt><dd>JPL Horizons DE441, tabulated</dd>
+          <dt>Frame</dt><dd>Heliocentric ecliptic J2000</dd>
+          <dt>Time scale</dt><dd>TDB inside, UTC shown</dd>
+          <dt>Method</dt><dd>Patched conics</dd>
+        </dl>
+        <h2>Highlighted transfers</h2>
+        <p class="hint">Trajectory arcs are precomputed by the engine for these transfers only.</p>
+        <div id="transfer-list" class="transfer-list"></div>
+      </aside>
+
+      <div class="center">
+        <figure class="card" aria-labelledby="pc-title">
+          <figcaption>
+            <h2 id="pc-title">Departure energy C3 — 2026 Earth→Mars window</h2>
+            <p class="subtitle">Each cell is one Lambert solution computed by the ARES engine (2-day grid). Hover or use arrow keys; Enter selects.</p>
+          </figcaption>
+          <div class="pc-wrap">
+            <canvas id="porkchop" tabindex="0" role="img" aria-label="Porkchop plot of C3 by departure date and time of flight"></canvas>
+            <div id="pc-tooltip" class="tooltip" hidden></div>
+          </div>
+          <div class="legend" id="pc-legend" aria-label="C3 legend"></div>
+          <details class="tableview">
+            <summary>Table view: minimum C3 per departure date</summary>
+            <div class="table-scroll"><table id="pc-table"><thead><tr><th>Departure (UTC)</th><th>TOF [d]</th><th>Arrival (UTC)</th><th class="num">C3 [km²/s²]</th><th class="num">v∞ arr [km/s]</th><th>Type</th></tr></thead><tbody></tbody></table></div>
+          </details>
+        </figure>
+
+        <figure class="card" aria-labelledby="orbit-title">
+          <figcaption>
+            <h2 id="orbit-title">Heliocentric view (ecliptic x–y, 10⁶ km)</h2>
+            <p class="subtitle">Planet positions from DE441; transfer arc propagated by the engine. Distances to scale; markers enlarged for visibility.</p>
+          </figcaption>
+          <svg id="orbit" class="orbit" role="img" aria-label="Heliocentric orbit plot"></svg>
+          <div class="playback">
+            <button class="btn" id="play" aria-pressed="false">Play</button>
+            <input type="range" id="tslider" min="0" max="100" value="0" aria-label="Day of transfer">
+            <output id="tlabel" for="tslider">—</output>
+          </div>
+        </figure>
+      </div>
+
+      <aside class="panel results" aria-label="Selected transfer" aria-live="polite">
+        <h2>Selected transfer</h2>
+        <div id="result-empty" class="empty">Select a cell in the C3 plot or a highlighted transfer. Values appear here with their units and frames.</div>
+        <div id="result" hidden>
+          <p id="r-label" class="r-label"></p>
+          <dl class="kv numbers" id="r-values"></dl>
+          <p id="r-note" class="hint"></p>
+          <details class="advanced"><summary>Advanced: orbit elements</summary><dl class="kv numbers" id="r-adv"></dl></details>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= OPPORTUNITIES ================= -->
+  <section id="view-opps" role="tabpanel" aria-labelledby="tab-opps" class="view" hidden>
+    <div class="card">
+      <h2>Optimal C3 per opportunity: ARES vs NASA handbook</h2>
+      <p class="subtitle">Reference: NASA/TM-2010-216764 Table 1 (2-day grid, 2 decimals). ARES: grid scan + Nelder–Mead on DE441. Acceptance |ΔC3| ≤ 0.1 km²/s².</p>
+      <div class="table-scroll"><table id="opp-table"><thead><tr>
+        <th>Year</th><th>Type</th><th>Departure (UTC)</th><th>Arrival (UTC)</th><th class="num">TOF [d]</th>
+        <th class="num">ARES C3</th><th class="num">Handbook C3</th><th class="num">ΔC3</th><th>Check</th>
+      </tr></thead><tbody></tbody></table></div>
+      <p class="hint">Select a row to show its trajectory below.</p>
+    </div>
+    <figure class="card">
+      <figcaption><h2 id="opp-orbit-title">Trajectory</h2><p class="subtitle">Heliocentric ecliptic x–y, 10⁶ km.</p></figcaption>
+      <svg id="opp-orbit" class="orbit" role="img" aria-label="Trajectory of the selected opportunity"></svg>
+    </figure>
+  </section>
+
+  <!-- ================= VALIDATION ================= -->
+  <section id="view-valid" role="tabpanel" aria-labelledby="tab-valid" class="view" hidden>
+    <div class="tiles" id="tiles"></div>
+    <div class="card">
+      <h2>Test suites</h2>
+      <p class="subtitle">Counts from the JSON reports written by the test suites at the commit this demo was built from.</p>
+      <div class="table-scroll"><table id="suite-table"><thead><tr><th>Suite</th><th class="num">PASS</th><th class="num">FAIL</th><th class="num">WARNING</th><th class="num">NOT VALIDATED</th></tr></thead><tbody></tbody></table></div>
+      <p class="hint">WARNING = outside the pass band but inside a documented tolerance. NOT VALIDATED = measured, no independent reference. Details: <a href="https://github.com/NuRichter/ARES/blob/main/docs/TESTING_REPORT.md">TESTING_REPORT.md</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= PROVENANCE ================= -->
+  <section id="view-prov" role="tabpanel" aria-labelledby="tab-prov" class="view" hidden>
+    <div class="card prose">
+      <h2>How this page was made</h2>
+      <p>Every number on this page was computed by the ARES Fortran engine through its Python binding (<code>demo/tools/build_demo_data.py</code>) and stored as JSON. The page itself does no orbital mechanics: it only looks up, formats and draws those values.</p>
+      <dl class="kv" id="prov"></dl>
+      <h3>Sources</h3>
+      <ul id="sources"></ul>
+      <h3>Limitations</h3>
+      <ul>
+        <li>Patched conics: planets are points on the heliocentric arc; no launch-vehicle model; no plane-change cost for the parking-orbit inclination.</li>
+        <li>Arrival asymptote in ICRF, not in the Mars equatorial frame; no B-plane targeting yet.</li>
+        <li>High-fidelity ephemeris covers 2020–2045 only.</li>
+        <li>Near 180° transfer angle the transfer plane is ill-conditioned; the engine flags such cases (status 8).</li>
+      </ul>
+      <p>Source code, tests and documentation: <a href="https://github.com/NuRichter/ARES">github.com/NuRichter/ARES</a> (MIT).</p>
+    </div>
+  </section>
+</main>
+
+<footer class="msgbar" aria-label="Messages">
+  <span class="msg-label">Messages</span>
+  <span id="msg" role="status">Loading engine data…</span>
+</footer>
+
+<div id="cmd" class="cmd" role="dialog" aria-modal="true" aria-label="Command search" hidden>
+  <div class="cmd-box">
+    <input id="cmd-input" type="text" placeholder="Type a command or transfer name…" aria-controls="cmd-list" autocomplete="off">
+    <ul id="cmd-list" role="listbox"></ul>
+  </div>
+</div>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

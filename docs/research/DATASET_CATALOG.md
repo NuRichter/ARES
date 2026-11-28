@@ -9,6 +9,7 @@ checked by tests.
 | `data/ephemeris/horizons/horizons_{1,2,3,4,5,399,499}_helio_eclip.txt` | JPL Horizons API v1.2 | heliocentric states, ecliptic J2000, 2020-01-01..2036-01-01, 20 d | API text kept verbatim | JPL Horizons output (DE441) |
 | `data/ephemeris/horizons_daily/horizons_{3,399,499}_daily.txt` | JPL Horizons API v1.2 | same frame, 2020-01-01..2045-01-01, 1 d (9 133 rows) | sha256 in `processed/*.csv` headers | as above |
 | `data/ephemeris/processed/*.csv`, `data/ephemeris/validation/*.csv` | `tools/horizons_to_csv.py` | ARES CSV (jd_tdb, x..vz) with provenance header | source sha256 embedded | derived |
+| `data/ephemeris/kernels/de440s.bsp` (**not committed**; `python -I tools/fetch_kernels.py`) | https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp | JPL DE440 short span 1849-12-26..2150-01-22; 14 type-2 segments (bodies 1–10, 199, 299, 301, 399) | MD5 3917ee56769db332790c751e2168843d (NAIF aa_checksums.txt), 32 726 016 bytes | JPL/NAIF public data product |
 | `data/time/Leap_Second.dat` | https://hpiers.obspm.fr/iers/bul/bulc/Leap_Second.dat | TAI−UTC table, Bulletin C 72, expires 2027-06-28 | parsed by test_time | IERS public product |
 | `data/planetary/raw/astro_par.html`, `phys_par.html` | JPL SSD | GM (DE440), radii | values transcribed into `ares_constants.f90` | JPL/Caltech public web content |
 

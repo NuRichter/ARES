@@ -13,3 +13,27 @@ Acceptance evidence: docs/TESTING_REPORT.md (0 FAIL), NASA/TM-2010-216764 agreem
 3. Linux/WSL build + GitHub Actions CI.
 
 Side deliverable: web demo in `demo/` (static, engine-computed data), deployed on Vercel.
+
+**M2b — Engine generality (in progress, started 2026-11-29)**
+* ✅ Native SPK reader, DE440s 1849–2150 (val_spk 19/19)
+* ⬜ Per-body constants (GM, radii) so the CLI/optimizer accept any planet pair
+* ⬜ Two-part Julian date; Mars-equatorial frame (IAU WGCCRE rotation); B-plane targeting
+
+## Master-spec coverage (status against the original mission; updated each block)
+| Spec § | Area | Status |
+|---|---|---|
+| 2 | Environment audit | ✅ docs/ENVIRONMENT_AUDIT.md · ⬜ resource profiles Eco/Balanced/Performance/HPC |
+| 3 | Research 500 refs (300+200, ≥100 recent) | 🔶 515 metadata-verified; full-text review pending · ⬜ PLANETARY_ENVIRONMENT_REVIEW.md, ALGORITHM_COMPARISON.md |
+| 4 | Software study | 🔶 licence audit done; architecture study pending; SPICE-compatible SPK reader done |
+| 5 | Architecture (Fortran core, Python orchestration, C ABI) | ✅ core + C ABI + ctypes · ⬜ FastAPI/SQLite/HDF5 backend |
+| 6 | Fortran engine | 🔶 Kepler, Lambert, RK4/DP54/DOP853, n-body, SPK, transfer · ⬜ symplectic/Gauss–Legendre, CR3BP, Hohmann helper, gravity assist, B-plane, J2+, rocket eq./finite burns/staging, TCM, MOI, EDL |
+| 7 | Environment laboratory | ⬜ Earth atmosphere, Mars atmosphere, terrain, space environment |
+| 8 | 3D assets | ⬜ blocked on Blender (B-2) and asset research |
+| 9/14/16 | Design system, GUI, brand | 🔶 UI research pass 1 + web demo · ⬜ desktop GUI, brand package |
+| 10 | ML | ⬜ (needs scenario datasets first) |
+| 11 | 5 000 scenarios | 🔶 2 400 Lambert + 9 opportunities |
+| 12 | Backend & DB | ⬜ |
+| 13 | 3D/2D visualisation | 🔶 2D web demo only |
+| 15 | DevOps | 🔶 CMake, hooks, tests · ⬜ CI, Linux build, static analysis, packaging |
+| 17 | Performance | 🔶 porkchop benchmark · ⬜ memory/idle measurements for a resident app |
+| 20 | Required docs | 🔶 subset exists (only for built features) |

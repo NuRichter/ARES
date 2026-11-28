@@ -3,6 +3,7 @@
 Rebuild everything from a clean checkout:
 
 ```
+python -I tools/fetch_kernels.py                         # DE440s (val_spk is SKIPPED without it)
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ctest --test-dir build                                   # 7 Fortran suites

@@ -9,7 +9,7 @@
 !>                  [--dep-step N] [--tof-step N] --out FILE.csv [mission options]
 !>
 !> Epochs are UTC, ISO-8601 (YYYY-MM-DD[THH:MM[:SS]]). Internally TDB.
-!> Mission options: --from NAIF (399) --to NAIF (499) --model auto|approx|table
+!> Mission options: --from NAIF (399) --to NAIF (499) --model auto|spk|table|approx
 !>   --park-alt KM (200) --peri-alt KM (400) --apo-alt KM (400) --no-capture --data-dir PATH
 program ares_cli
   use ares_kinds, only: dp
@@ -50,14 +50,14 @@ contains
     write(*, '(a)') ARES_PRODUCT // ' ' // ARES_VERSION_STRING // ' - ' // ARES_TAGLINE
     write(*, '(a)') 'Usage:'
     write(*, '(a)') '  ares version'
-    write(*, '(a)') '  ares ephem    <naif-id> <epoch-utc> [--model auto|approx|table] [--frame eclip|icrf] [--json]'
+    write(*, '(a)') '  ares ephem    <naif-id> <epoch-utc> [--model auto|spk|table|approx] [--frame eclip|icrf] [--json]'
     write(*, '(a)') '  ares transfer <depart-utc> <arrive-utc> [mission options] [--json]'
     write(*, '(a)') '  ares optimize --dep-start D --dep-end D --tof-min N --tof-max N'
     write(*, '(a)') '                [--objective c3|vinf|dv] [--type any|1|2] [mission options] [--json]'
     write(*, '(a)') '  ares porkchop --dep-start D --dep-end D --tof-min N --tof-max N'
     write(*, '(a)') '                [--dep-step N] [--tof-step N] --out FILE.csv [mission options]'
     write(*, '(a)') 'Epochs: UTC, ISO-8601 (YYYY-MM-DD[THH:MM[:SS]]). Durations in days.'
-    write(*, '(a)') 'Mission options: --from NAIF (399) --to NAIF (499) --model auto|approx|table'
+    write(*, '(a)') 'Mission options: --from NAIF (399) --to NAIF (499) --model auto|spk|table|approx'
     write(*, '(a)') '  --park-alt KM (200) --peri-alt KM (400) --apo-alt KM (400) --no-capture'
     write(*, '(a)') '  --data-dir PATH (default: $ARES_DATA_DIR or ./data)'
   end subroutine usage
@@ -134,9 +134,10 @@ contains
     case ('', 'auto'); model_from = EPHEM_AUTO
     case ('approx');   model_from = EPHEM_APPROX
     case ('table');    model_from = EPHEM_TABLE
+    case ('spk');      model_from = EPHEM_SPK
     case default
       model_from = EPHEM_AUTO
-      call fail(ARES_ERR_INPUT, '--model must be auto, approx or table')
+      call fail(ARES_ERR_INPUT, '--model must be auto, spk, table or approx')
     end select
   end function model_from
 
@@ -187,7 +188,9 @@ contains
       write(*, '(a,i0,a,a)') 'body ', naif, '  epoch ', utc_str(jd)
       write(*, '(a,f16.6)') 'JD (TDB)        ', jd
       write(*, '(a,a)') 'model           ', ephem_model_name(used)
-      if (approx) write(*, '(a)') 'note            Earth approximated by Earth-Moon barycenter (<= ~4900 km)'
+      if (approx .and. naif == 399) write(*, '(a)') 'note            Earth approximated by Earth-Moon barycenter (<= ~4900 km)'
+      if (approx .and. naif /= 399) write(*, '(a)') &
+           'note            body approximated by its system barycenter (kernel has no body segment)'
       write(*, '(a,3es24.15)') 'r [km]          ', r
       write(*, '(a,3es24.15)') 'v [km/s]        ', v
     end if

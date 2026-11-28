@@ -20,6 +20,8 @@ Izzo (2015) Lambert solver; Fliegel & Van Flandern (1968); Conway (1986); Nelder
 formulas of the Lambert solver match those of ESA pykep (formulas only, no source code copied).
 
 ## Data
+* JPL planetary ephemeris kernel DE440s (`de440s.bsp`), JPL/NAIF — downloaded by `tools/fetch_kernels.py`
+  and verified against NAIF's MD5; not redistributed in this repository.
 * JPL Horizons outputs (DE441) and JPL Solar System Dynamics web tables — JPL/Caltech, public. ARES is not
   affiliated with or endorsed by NASA or JPL.
 * IERS `Leap_Second.dat` — IERS Earth Orientation Center (Paris Observatory).

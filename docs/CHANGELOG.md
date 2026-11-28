@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — 2026-11-29
+### Added
+* Native SPK reader (`ares_spk`), DE440s default, `EPHEM_SPK` model and `--model spk`; `tools/fetch_kernels.py`.
+* `ares_binfile`: binary reads via C stdio.
+* `val_spk` suite (19 checks).
+### Changed
+* `EPHEM_AUTO` prefers SPK when the kernel is present.
+### Fixed
+* CLI substitution note for barycenter-substituted bodies.
+
 ## 0.1.0-dev — 2026-11-28
 ### Added
 * Fortran 2018 core: time scales, vector algebra, Kepler/universal propagation, Izzo Lambert, JPL approximate

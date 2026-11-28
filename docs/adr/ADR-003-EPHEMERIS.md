@@ -36,3 +36,17 @@ approximate). Daily Horizons tables for Earth (399), Mars (499) and the Earth–
 ## Consequences
 High-fidelity work is limited to 2020–2045 until the SPK reader exists. Outside that span `EPHEM_AUTO`
 falls back to the approximate model and says so.
+
+## Update 2026-11-29 — native SPK reader (option 3 implemented)
+* `fortran/ephemeris/ares_spk.f90` reads JPL/NAIF SPK files (DAF architecture, type 2 Chebyshev) natively,
+  written from NAIF's DAF and SPK Required Reading; no SPICE code. Segments load lazily into memory, so
+  evaluation is thread-safe. Default kernel **DE440s** (1849-12-26 to 2150-01-22), fetched and MD5-verified by
+  `tools/fetch_kernels.py` (not committed). DE442s (2024 update for Uranus) is also supported.
+* `EPHEM_AUTO` order is now SPK → Horizons table → approximate; the model used is reported in every result.
+* Measured (tests/scientific_validation/val_spk.f90, 1 305 epochs 2020–2045, at Horizons nodes):
+  DE440s vs Horizons DE441 — Earth 5.1e-5 km, Mars 2.1e-4 km (Mars barycenter vs Mars body included),
+  EMB 1.9e-7 km; velocities ≤ 3.9e-8 km/s. Chebyshev velocity vs ET central difference ≤ 1.7e-9 km/s.
+  2026 Type II C3 with SPK vs table model: 8.8e-8 km²/s².
+* NAIF 499 maps to the Mars barycenter (Phobos/Deimos offset < 1 m); 599–999 map to system barycenters and are
+  flagged as substitutions (Jupiter offset reaches ~10² km).
+* B-7 (2045 limit) is resolved for SPK users.

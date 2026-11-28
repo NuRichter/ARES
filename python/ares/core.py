@@ -25,7 +25,7 @@ STATUS = {
     8: "geometric singularity / ill-conditioned transfer plane",
 }
 
-EPHEM_AUTO, EPHEM_APPROX, EPHEM_TABLE = 0, 1, 2
+EPHEM_AUTO, EPHEM_APPROX, EPHEM_TABLE, EPHEM_SPK = 0, 1, 2, 3
 FRAME_ECLIPJ2000, FRAME_ICRF = 1, 2
 OBJ_C3, OBJ_VINF_ARR, OBJ_DV_TOTAL = 1, 2, 3
 ODE_RK4, ODE_DP54, ODE_DOP853 = 1, 2, 3

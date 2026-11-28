@@ -12,7 +12,8 @@ all numbers computed by the engine (see `demo/README.md`).
 
 * Native Modern Fortran (2018) engine: time scales (UTC/TAI/TT/TDB with IERS leap seconds), Kepler and
   universal-variable propagation, Izzo Lambert solver (multi-rev), RK4 / DP5(4) / DOP853 integrators,
-  two-body and heliocentric n-body dynamics, JPL approximate and DE441-tabulated ephemerides,
+  two-body and heliocentric n-body dynamics, a native JPL SPK reader (DE440s, 1849–2150; no SPICE
+  dependency), DE441-tabulated and approximate ephemerides,
   patched-conic Earth→Mars transfer analysis, OpenMP porkchop grids, Type I/II launch-window optimisation.
 * `ares` command-line tool and a self-contained C-ABI DLL with a Python (ctypes) binding.
 * 149 automated checks pass (0 FAIL, 14 WARNING, 9 NOT VALIDATED), including comparison with the NASA
@@ -21,6 +22,7 @@ all numbers computed by the engine (see `demo/README.md`).
 ## Build and test (Windows, MinGW-w64 gfortran ≥ 16, CMake ≥ 3.24, Ninja)
 
 ```
+python -I tools/fetch_kernels.py          # JPL DE440s kernel (32 MB, MD5-verified, not in git)
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ctest --test-dir build

@@ -17,7 +17,8 @@ Status vocabulary: PASS · FAIL · WARNING · SKIPPED · NOT VALIDATED (measured
 | val_ephemeris | scientific validation | 26 | 0 | 11 | 6 |
 | val_earth_mars | scientific validation | 31 | 0 | 2 | 3 |
 | test_capi_scipy | integration / cross-implementation | 16 | 0 | 0 | 0 |
-| **Total** | | **149** | **0** | **14** | **9** |
+| val_spk (added 2026-11-29) | scientific validation | 19 | 0 | 0 | 0 |
+| **Total** | | **168** | **0** | **14** | **9** |
 
 Reproduce: `cmake -S . -B build -G Ninja && cmake --build build && ctest --test-dir build` then
 `python -I -m unittest discover -s tests/python -v`.
@@ -72,6 +73,8 @@ Venus, EMB, Mars, Jupiter (maxima up to 1.7x nominal → 11 WARNINGs).
 | 7 | `optimize_transfer` passed one array as both `intent(in)` and `intent(out)` | compiler warning | separate variable |
 | 8 | C binding label equal to module name → infinite recursion in DLL | Python binding test + gdb | renamed entry points |
 | 9 | Porkchop CSV writer dominated run time (13.3 s) | benchmark | direct formatted records (5.5 s) |
+| 10 | gfortran 16.2 (MinGW) runtime: unformatted reads corrupt later internal list-directed reads | val_spk (Horizons tables parsed as 2458849.0, -2, 1 …) | binary I/O via C stdio (D-011) + regression check |
+| 11 | JD-based finite-difference check limited by binary64 JD resolution (~40 µs) | val_spk | difference in ET seconds |
 
 ## Threshold changes and their justification
 * COE state round-trip 1e-12 → 1e-11: hyperbolic cases near the asymptote amplify ν rounding.

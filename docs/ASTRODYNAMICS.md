@@ -25,8 +25,8 @@ Izzo 2015 (doi:10.1007/s10569-014-9587-y), single and multi-revolution, prograde
 (0°/180°) geometry returns status 8. See ADR-004.
 
 ## Ephemerides (`fortran/ephemeris/`)
-See ADR-003. JPL approximate Keplerian elements (Tables 1, 2a, 2b) and tabulated DE441 states (Horizons)
-with cubic Hermite interpolation.
+See ADR-003. Native SPK reader (JPL DE440s, type-2 Chebyshev, 1849–2150; default), tabulated DE441 states
+(Horizons, cubic Hermite, 2020–2045) and JPL approximate Keplerian elements (Tables 1, 2a, 2b).
 
 ## Numerical integration (`fortran/integration/ares_ode.f90`)
 RK4 (fixed), Dormand–Prince 5(4) (doi:10.1016/0771-050X(80)90013-3) and DOP853 (Hairer, Nørsett & Wanner

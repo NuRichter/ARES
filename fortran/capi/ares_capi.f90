@@ -25,6 +25,7 @@ module ares_capi
   use ares_transfer
   use ares_ode
   use ares_dynamics, only: twobody_t
+  use ares_bodies, only: body_t, body_lookup
   implicit none
   private
 
@@ -129,12 +130,28 @@ contains
     real(c_double), intent(in) :: params(8)
     type(transfer_config_t), intent(out) :: cfg
     ! params: dep_body, arr_body, ephem_model, park_alt, peri_alt, apo_alt, capture(0/1), nrev
-    cfg%dep_body = nint(params(1)); cfg%arr_body = nint(params(2))
+    integer :: st
+    call transfer_set_bodies(cfg, nint(params(1)), nint(params(2)), st)
+    if (st /= ARES_OK) then
+      cfg%dep_body = -1; cfg%arr_body = -1      ! makes compute_transfer fail with a status
+    end if
     cfg%ephem_model = nint(params(3))
     cfg%dep_park_alt = params(4); cfg%arr_peri_alt = params(5); cfg%arr_apo_alt = params(6)
     cfg%capture = params(7) /= 0.0_dp
     cfg%nrev = nint(params(8))
   end subroutine to_cfg
+
+  !> Body constants: GM [km^3/s^2], radius [km], is_system (1 if GM includes satellites).
+  integer(c_int) function ares_body_info(naif, gm, r_eq, is_system) bind(C, name='ares_body_info')
+    integer(c_int), value :: naif
+    real(c_double), intent(out) :: gm, r_eq
+    integer(c_int), intent(out) :: is_system
+    type(body_t) :: b
+    integer :: st
+    call body_lookup(int(naif), b, st)
+    gm = b%gm; r_eq = b%r_eq; is_system = merge(1, 0, b%gm_is_system)
+    ares_body_info = st
+  end function ares_body_info
 
   !> Single transfer. params(8) as in to_cfg. out(24) layout in module header.
   !> vecs(12) = r1, v1, r2, v2 (heliocentric ecliptic J2000, km, km/s).

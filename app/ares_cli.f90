@@ -152,17 +152,16 @@ contains
 
   subroutine read_mission(cfg)
     type(transfer_config_t), intent(inout) :: cfg
-    cfg%dep_body = nint(num(opt('--from'), '--from', 399.0_dp))
-    cfg%arr_body = nint(num(opt('--to'), '--to', 499.0_dp))
+    integer :: st
+    call transfer_set_bodies(cfg, nint(num(opt('--from'), '--from', 399.0_dp)), &
+                             nint(num(opt('--to'), '--to', 499.0_dp)), st)
+    if (st /= ARES_OK) call fail(st, '--from/--to must be two different bodies among 199 299 399 301 499 599 699 799 899 '// &
+                                 '(or barycenters 1..9)')
     cfg%ephem_model = model_from(opt('--model'))
     cfg%dep_park_alt = num(opt('--park-alt'), '--park-alt', 200.0_dp)
     cfg%arr_peri_alt = num(opt('--peri-alt'), '--peri-alt', 400.0_dp)
     cfg%arr_apo_alt = num(opt('--apo-alt'), '--apo-alt', cfg%arr_peri_alt)
     cfg%capture = .not. flag('--no-capture')
-    if (cfg%dep_body /= 399 .or. cfg%arr_body /= 499) then
-      call fail(ARES_ERR_INPUT, 'this release supports --from 399 (Earth) --to 499 (Mars) only; '// &
-                'planetary GM/radius tables for other bodies are on the roadmap')
-    end if
     if (cfg%dep_park_alt < 0.0_dp .or. cfg%arr_peri_alt < 0.0_dp) &
       call fail(ARES_ERR_INPUT, 'altitudes must be >= 0 km')
   end subroutine read_mission

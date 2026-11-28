@@ -16,7 +16,7 @@ Side deliverable: web demo in `demo/` (static, engine-computed data), deployed o
 
 **M2b — Engine generality (in progress, started 2026-11-29)**
 * ✅ Native SPK reader, DE440s 1849–2150 (val_spk 19/19)
-* ⬜ Per-body constants (GM, radii) so the CLI/optimizer accept any planet pair
+* ✅ Per-body constants (`ares_bodies`, checked against JPL pages 21/21); any planet pair in CLI/C API; New Horizons Earth→Jupiter C3 158.78 inside published 157.7–163.9
 * ⬜ Two-part Julian date; Mars-equatorial frame (IAU WGCCRE rotation); B-plane targeting
 
 ## Master-spec coverage (status against the original mission; updated each block)

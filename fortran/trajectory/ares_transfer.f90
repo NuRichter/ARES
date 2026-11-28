@@ -23,6 +23,7 @@ module ares_transfer
   use ares_kepler, only: coe_t, rv_to_coe
   use ares_ephemeris
   use ares_neldermead, only: objective_t, nelder_mead
+  use ares_bodies, only: body_t, body_lookup
   implicit none
   private
 
@@ -80,9 +81,25 @@ module ares_transfer
     procedure :: eval => transfer_objective_eval
   end type transfer_objective_t
 
-  public :: compute_transfer, porkchop, optimize_transfer, objective_value
+  public :: compute_transfer, porkchop, optimize_transfer, objective_value, transfer_set_bodies
 
 contains
+
+  !> Set departure/arrival bodies and their GM and radius from the body table (ares_bodies).
+  !> The Sun is not allowed as an endpoint (no parking or capture orbit about it).
+  subroutine transfer_set_bodies(cfg, dep, arr, stat)
+    type(transfer_config_t), intent(inout) :: cfg
+    integer, intent(in) :: dep, arr
+    integer, intent(out) :: stat
+    type(body_t) :: bd, ba
+    stat = ARES_ERR_INPUT
+    if (dep == arr .or. dep == 10 .or. arr == 10) return
+    call body_lookup(dep, bd, stat); if (stat /= ARES_OK) return
+    call body_lookup(arr, ba, stat); if (stat /= ARES_OK) return
+    cfg%dep_body = dep; cfg%arr_body = arr
+    cfg%mu_dep = bd%gm; cfg%r_dep_body = bd%r_eq
+    cfg%mu_arr = ba%gm; cfg%r_arr_body = ba%r_eq
+  end subroutine transfer_set_bodies
 
   subroutine compute_transfer(cfg, jd_dep, jd_arr, tr)
     type(transfer_config_t), intent(in) :: cfg

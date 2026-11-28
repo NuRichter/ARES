@@ -4,7 +4,9 @@
 ### Added
 * Native SPK reader (`ares_spk`), DE440s default, `EPHEM_SPK` model and `--model spk`; `tools/fetch_kernels.py`.
 * `ares_binfile`: binary reads via C stdio.
-* `val_spk` suite (19 checks).
+* `val_spk` suite (23 checks incl. New Horizons Earth→Jupiter weak reference).
+* `ares_bodies` (GM, radii for Sun, Mercury–Neptune, Moon); CLI `--from/--to` any pair; `ares_body_info` C API;
+  `tests/python/test_bodies.py` checks the table against the stored JPL SSD pages.
 ### Changed
 * `EPHEM_AUTO` prefers SPK when the kernel is present.
 ### Fixed

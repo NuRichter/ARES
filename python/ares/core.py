@@ -77,9 +77,10 @@ def lib() -> C.CDLL:
     L.ares_transfer_compute.argtypes = [_PD, _D, _D, _PD, _PD]
     L.ares_porkchop.argtypes = [_PD, _D, _D, _I, _D, _D, _I, _PD, _PD, _PD, _PI]
     L.ares_optimize.argtypes = [_PD, _I, _I, _D, _D, _D, _D, _PD, _PD]
+    L.ares_body_info.argtypes = [_I, C.POINTER(_D), C.POINTER(_D), C.POINTER(_I)]
     for name in ("ares_capi_version", "ares_set_data_dir", "ares_utc_to_tdb", "ares_tdb_to_utc",
                  "ares_lambert_solve", "ares_kepler_propagate", "ares_ode_twobody", "ares_ephem_state",
-                 "ares_transfer_compute", "ares_porkchop", "ares_optimize"):
+                 "ares_transfer_compute", "ares_porkchop", "ares_optimize", "ares_body_info"):
         getattr(L, name).restype = _I
     data = os.environ.get("ARES_DATA_DIR", str(_project_root() / "data"))
     b = data.encode()
@@ -126,6 +127,12 @@ def ode_twobody(mu: float, y0, t1: float, method: int = ODE_DOP853, rtol: float 
     _check(lib().ares_ode_twobody(mu, np.ascontiguousarray(y0, float), t1, method, rtol, atol,
                                   rk4_steps, y1, counts), "ode_twobody")
     return y1, {"nfev": int(counts[0]), "naccept": int(counts[1]), "nreject": int(counts[2])}
+
+
+def body_info(naif: int) -> dict:
+    gm = _D(); r = _D(); sysflag = _I()
+    _check(lib().ares_body_info(naif, C.byref(gm), C.byref(r), C.byref(sysflag)), "body_info")
+    return {"gm_km3s2": gm.value, "radius_km": r.value, "gm_is_system": bool(sysflag.value)}
 
 
 def ephem_state(naif: int, jd_tdb: float, model: int = EPHEM_AUTO, frame: int = FRAME_ECLIPJ2000):

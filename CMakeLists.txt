@@ -42,6 +42,7 @@ set(ARES_CORE_SOURCES
   fortran/core/ares_constants.f90
   fortran/core/ares_status.f90
   fortran/core/ares_time.f90
+  fortran/core/ares_bodies.f90
   fortran/mathematics/ares_vec.f90
   fortran/orbital/ares_kepler.f90
   fortran/orbital/ares_lambert.f90

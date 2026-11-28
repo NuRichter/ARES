@@ -17,8 +17,9 @@ Status vocabulary: PASS · FAIL · WARNING · SKIPPED · NOT VALIDATED (measured
 | val_ephemeris | scientific validation | 26 | 0 | 11 | 6 |
 | val_earth_mars | scientific validation | 31 | 0 | 2 | 3 |
 | test_capi_scipy | integration / cross-implementation | 16 | 0 | 0 | 0 |
-| val_spk (added 2026-11-29) | scientific validation | 19 | 0 | 0 | 0 |
-| **Total** | | **168** | **0** | **14** | **9** |
+| val_spk (added 2026-11-29) | scientific validation | 23 | 0 | 0 | 0 |
+| test_bodies (added 2026-11-29) | constants vs JPL pages | 21 | 0 | 0 | 0 |
+| **Total** | | **193** | **0** | **14** | **9** |
 
 Reproduce: `cmake -S . -B build -G Ninja && cmake --build build && ctest --test-dir build` then
 `python -I -m unittest discover -s tests/python -v`.

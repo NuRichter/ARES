@@ -11,6 +11,7 @@
   `ares.atmosphere_ussa76`; `val_atmosphere` (29 checks); `docs/ENVIRONMENTAL_MODELS.md`.
 * `tools/literature_corpus.py` (OpenAlex/Crossref corpus) and `docs/research/ALGORITHM_COMPARISON.md`.
 * Static guard `tests/python/test_binding_labels.py`.
+* `earth_drag_t`: Earth gravity + drag in a co-rotating USSA-1976 atmosphere; `val_drag` (5 checks).
 ### Changed
 * `EPHEM_AUTO` prefers SPK when the kernel is present.
 ### Fixed

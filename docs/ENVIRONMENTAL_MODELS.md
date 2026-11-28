@@ -34,9 +34,12 @@ sea-level ρ, a, μ vs Table 10; T, P, ρ and Z at H = 3.1, 11.1, 27.1, 38.4, 61
 
 **Interfaces.** `ares atm <km> [--json]`; C ABI `ares_atm_ussa76_eval`; Python `ares.atmosphere_ussa76(z_km)`.
 
-**Not yet connected to dynamics.** The spec requires environmental variables to influence physical
-calculations when enabled; atmospheric drag in the equations of motion is the next step (Phase 4) and does not
-exist yet.
+**Coupled to dynamics** (`earth_drag_t` in `fortran/physics/ares_dynamics.f90`): Earth point mass plus drag
+−½ρ(h)(C_dA/m)|v_rel|v_rel in a co-rotating atmosphere (ω_E = 7.292115×10⁻⁵ rad/s, IERS Conventions 2003
+Table 1.1 / IAU 2009 constants), spherical-Earth altitude. Validation `tests/environmental/val_drag.f90` (5/5):
+terminal velocity vs √(2g/(ρC_dA/m)) within 0.05 %, energy non-increasing over 374 steps, zero drag for a
+co-rotating particle, two-body recovered with drag off. Above 86 km the density is 0 and every such evaluation is
+counted (`n_above`) — orbital decay in LEO needs an upper-atmosphere model that ARES does not have yet.
 
 ## Planned (not implemented)
 Mars atmosphere (Mars Climate Database / Mars-GRAM access to be researched), Earth upper atmosphere (> 86 km,

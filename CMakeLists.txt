@@ -102,6 +102,7 @@ if(ARES_BUILD_TESTS)
       scientific_validation/val_earth_mars
       scientific_validation/val_spk
       environmental/val_atmosphere
+      environmental/val_drag
       scenarios/scn_lambert_battery)
     get_filename_component(tname ${t} NAME)
     add_executable(${tname} tests/${t}.f90)

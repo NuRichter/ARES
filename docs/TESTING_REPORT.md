@@ -21,7 +21,8 @@ Status vocabulary: PASS · FAIL · WARNING · SKIPPED · NOT VALIDATED (measured
 | test_bodies (added 2026-11-29) | constants vs JPL pages | 21 | 0 | 0 | 0 |
 | val_atmosphere (added 2026-11-29) | environmental validation (USSA-1976) | 29 | 0 | 0 | 0 |
 | test_binding_labels (added 2026-11-29) | static guard (C labels vs module names) | 1 | 0 | 0 | 0 |
-| **Total** | | **223** | **0** | **14** | **9** |
+| val_drag (added 2026-11-29) | environment → dynamics coupling | 5 | 0 | 0 | 0 |
+| **Total** | | **228** | **0** | **14** | **9** |
 
 Reproduce: `cmake -S . -B build -G Ninja && cmake --build build && ctest --test-dir build` then
 `python -I -m unittest discover -s tests/python -v`.

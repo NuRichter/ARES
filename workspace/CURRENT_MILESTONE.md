@@ -16,7 +16,8 @@ Side deliverable: web demo in `demo/` (static, engine-computed data), deployed o
 
 **M3 — Environment engine (started 2026-11-29)**
 * ✅ U.S. Standard Atmosphere 1976, 0–86 km (val_atmosphere 29/29)
-* ⬜ drag in dynamics; Mars atmosphere; upper atmosphere > 86 km
+* ✅ drag in dynamics below 86 km (val_drag 5/5)
+* ⬜ Mars atmosphere; upper atmosphere > 86 km; winds
 
 **M2b — Engine generality (in progress, started 2026-11-29)**
 * ✅ Native SPK reader, DE440s 1849–2150 (val_spk 19/19)

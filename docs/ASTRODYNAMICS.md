@@ -36,6 +36,7 @@ generated from SciPy source text by `tools/gen_rk_tableaux.py`; step sequences a
 ## Dynamics (`fortran/physics/ares_dynamics.f90`)
 * Two-body point mass.
 * Heliocentric point-mass Sun + third-body perturbations with the indirect term.
+* Earth point mass + atmospheric drag in a co-rotating USSA-1976 atmosphere (≤ 86 km).
 
 ## Ballistic transfer analysis (`fortran/trajectory/ares_transfer.f90`)
 Patched conics: Lambert arc between planet centres; v∞ at both ends; C3 = |v∞,dep|²; DLA/RLA in ICRF;

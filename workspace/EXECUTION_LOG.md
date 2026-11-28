@@ -18,3 +18,12 @@
 9. Porkchop benchmark: 2.42e6 transfers/s (1 thread) → 1.87e7 (12 threads); CLI writer 13.3 s → 5.5 s.
 10. 16 references verified (Crossref + official URLs).
 11. Repository initialised; pushed to GitHub (private) per user instruction.
+
+## 2026-11-28 — Session 1 (cont.): M2a research block
+1. MIT licence added (user decision).
+2. Software audit (GitHub API + licence files): GMAT Apache-2.0, EMTG NOSA + SNOPT, Trick NOSA, OpenSpace MIT, Basilisk ISC,
+   Orekit Apache-2.0, Blender GPL, SPICE rules page.
+3. UI reference research pass 1: GMAT DocBook sources, NASA-STD-3001 Vol 2 Rev C (PDF), WCAG 2.2, QGIS manual;
+   Blender and a GMAT mirror refused automated fetch (403) and are recorded as not accessed.
+4. Reference harvest (OpenAlex search, title gate, Crossref re-verification): main pass 478 + top-up 21;
+   15 Crossref mismatches excluded. Totals: 515 unique; 108 recent general; 200 environmental.

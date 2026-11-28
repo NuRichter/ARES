@@ -1,0 +1,801 @@
+{
+  "generated": "2026-11-28",
+  "topics": [
+    {
+      "key": "lambert",
+      "query": "Lambert problem orbital transfer solver",
+      "groups": [
+        [
+          "lambert"
+        ]
+      ],
+      "target": 15,
+      "target_recent": 5,
+      "taken_recent": 5,
+      "taken_older": 10,
+      "screened": 33,
+      "rejected_title": 16
+    },
+    {
+      "key": "trajopt",
+      "query": "low-thrust trajectory optimization interplanetary",
+      "groups": [
+        [
+          "trajector",
+          "transfer"
+        ],
+        [
+          "optimi",
+          "optimal"
+        ]
+      ],
+      "target": 30,
+      "target_recent": 10,
+      "taken_recent": 10,
+      "taken_older": 20,
+      "screened": 53,
+      "rejected_title": 17
+    },
+    {
+      "key": "mars_design",
+      "query": "Earth Mars transfer mission design trajectory",
+      "groups": [
+        [
+          "mars",
+          "martian",
+          "interplanetary"
+        ],
+        [
+          "transfer",
+          "trajector",
+          "mission",
+          "launch"
+        ]
+      ],
+      "target": 25,
+      "target_recent": 10,
+      "taken_recent": 10,
+      "taken_older": 15,
+      "screened": 89,
+      "rejected_title": 51
+    },
+    {
+      "key": "gravity_assist",
+      "query": "gravity assist flyby trajectory design",
+      "groups": [
+        [
+          "gravity assist",
+          "gravity-assist",
+          "flyby",
+          "fly-by",
+          "swing-by"
+        ]
+      ],
+      "target": 15,
+      "target_recent": 5,
+      "taken_recent": 5,
+      "taken_older": 10,
+      "screened": 28,
+      "rejected_title": 2
+    },
+    {
+      "key": "integrators",
+      "query": "numerical integration orbit propagation Runge-Kutta symplectic",
+      "groups": [
+        [
+          "orbit",
+          "orbital",
+          "propagat",
+          "n-body",
+          "celestial"
+        ],
+        [
+          "integrat",
+          "runge",
+          "symplectic",
+          "propagat"
+        ]
+      ],
+      "target": 25,
+      "target_recent": 8,
+      "taken_recent": 0,
+      "taken_older": 17,
+      "screened": 115,
+      "rejected_title": 93
+    },
+    {
+      "key": "ephemerides",
+      "query": "planetary ephemeris reference frame time scale",
+      "groups": [
+        [
+          "ephemer",
+          "reference frame",
+          "time scale",
+          "barycentric",
+          "celestial reference"
+        ]
+      ],
+      "target": 15,
+      "target_recent": 4,
+      "taken_recent": 4,
+      "taken_older": 11,
+      "screened": 18,
+      "rejected_title": 2
+    },
+    {
+      "key": "navigation",
+      "query": "spacecraft orbit determination navigation deep space trajectory correction maneuver",
+      "groups": [
+        [
+          "orbit determination",
+          "navigation",
+          "correction maneuver",
+          "trajectory correction",
+          "tracking"
+        ],
+        [
+          "spacecraft",
+          "deep space",
+          "orbit",
+          "interplanetary",
+          "satellite"
+        ]
+      ],
+      "target": 25,
+      "target_recent": 10,
+      "taken_recent": 9,
+      "taken_older": 15,
+      "screened": 95,
+      "rejected_title": 66
+    },
+    {
+      "key": "propulsion",
+      "query": "spacecraft propulsion electric chemical thruster performance",
+      "groups": [
+        [
+          "propulsion",
+          "thruster",
+          "rocket engine"
+        ]
+      ],
+      "target": 25,
+      "target_recent": 10,
+      "taken_recent": 10,
+      "taken_older": 15,
+      "screened": 40,
+      "rejected_title": 0
+    },
+    {
+      "key": "montecarlo",
+      "query": "uncertainty propagation orbital dynamics Monte Carlo",
+      "groups": [
+        [
+          "uncertaint",
+          "monte carlo",
+          "dispersion",
+          "covariance"
+        ],
+        [
+          "orbit",
+          "orbital",
+          "trajector",
+          "spacecraft",
+          "astrodynamic"
+        ]
+      ],
+      "target": 20,
+      "target_recent": 8,
+      "taken_recent": 8,
+      "taken_older": 12,
+      "screened": 52,
+      "rejected_title": 21
+    },
+    {
+      "key": "ml_traj",
+      "query": "machine learning neural network spacecraft trajectory design",
+      "groups": [
+        [
+          "learning",
+          "neural",
+          "deep"
+        ],
+        [
+          "trajector",
+          "orbit",
+          "spacecraft",
+          "astrodynamic",
+          "guidance"
+        ]
+      ],
+      "target": 30,
+      "target_recent": 15,
+      "taken_recent": 15,
+      "taken_older": 15,
+      "screened": 41,
+      "rejected_title": 8
+    },
+    {
+      "key": "sciml",
+      "query": "physics-informed neural network dynamical systems",
+      "groups": [
+        [
+          "physics-informed",
+          "physics informed",
+          "surrogate",
+          "operator learning",
+          "neural ode"
+        ]
+      ],
+      "target": 15,
+      "target_recent": 6,
+      "taken_recent": 6,
+      "taken_older": 9,
+      "screened": 18,
+      "rejected_title": 0
+    },
+    {
+      "key": "hpc",
+      "query": "GPU acceleration orbit propagation parallel computing",
+      "groups": [
+        [
+          "gpu",
+          "parallel",
+          "high-performance",
+          "high performance",
+          "openmp",
+          "cuda",
+          "fortran"
+        ]
+      ],
+      "target": 20,
+      "target_recent": 6,
+      "taken_recent": 6,
+      "taken_older": 14,
+      "screened": 43,
+      "rejected_title": 7
+    },
+    {
+      "key": "ascent",
+      "query": "launch vehicle ascent trajectory multistage rocket",
+      "groups": [
+        [
+          "launch vehicle",
+          "rocket",
+          "ascent",
+          "multistage",
+          "multi-stage",
+          "finite burn"
+        ]
+      ],
+      "target": 15,
+      "target_recent": 5,
+      "taken_recent": 5,
+      "taken_older": 10,
+      "screened": 26,
+      "rejected_title": 1
+    },
+    {
+      "key": "software",
+      "query": "open source astrodynamics software mission analysis tool",
+      "groups": [
+        [
+          "software",
+          "toolkit",
+          "tool",
+          "framework",
+          "library"
+        ],
+        [
+          "astrodynamic",
+          "mission",
+          "spacecraft",
+          "orbit",
+          "space"
+        ]
+      ],
+      "target": 15,
+      "target_recent": 3,
+      "taken_recent": 3,
+      "taken_older": 6,
+      "screened": 340,
+      "rejected_title": 314
+    },
+    {
+      "key": "capture",
+      "query": "Mars orbit insertion aerocapture capture",
+      "groups": [
+        [
+          "insertion",
+          "aerocapture",
+          "capture",
+          "aerobrak"
+        ]
+      ],
+      "target": 10,
+      "target_recent": 4,
+      "taken_recent": 2,
+      "taken_older": 6,
+      "screened": 14,
+      "rejected_title": 3
+    },
+    {
+      "key": "env_mars_atm",
+      "query": "Mars atmosphere general circulation model density",
+      "groups": [
+        [
+          "mars",
+          "martian"
+        ],
+        [
+          "atmospher",
+          "density",
+          "circulation",
+          "climate database",
+          "gram"
+        ]
+      ],
+      "target": 30,
+      "target_recent": 8,
+      "taken_recent": 8,
+      "taken_older": 22,
+      "screened": 79,
+      "rejected_title": 49
+    },
+    {
+      "key": "env_earth_atm",
+      "query": "standard atmosphere model thermosphere density launch weather",
+      "groups": [
+        [
+          "atmospher",
+          "thermospher",
+          "weather",
+          "wind",
+          "density"
+        ],
+        [
+          "model",
+          "launch",
+          "standard",
+          "empirical",
+          "drag"
+        ]
+      ],
+      "target": 20,
+      "target_recent": 5,
+      "taken_recent": 5,
+      "taken_older": 15,
+      "screened": 39,
+      "rejected_title": 17
+    },
+    {
+      "key": "env_terrain",
+      "query": "Mars digital elevation model topography HiRISE MOLA",
+      "groups": [
+        [
+          "topograph",
+          "elevation",
+          "terrain",
+          "dtm",
+          "dem",
+          "mola",
+          "hirise"
+        ]
+      ],
+      "target": 25,
+      "target_recent": 6,
+      "taken_recent": 3,
+      "taken_older": 19,
+      "screened": 61,
+      "rejected_title": 32
+    },
+    {
+      "key": "env_mars_climate",
+      "query": "Mars climate meteorology seasonal",
+      "groups": [
+        [
+          "mars",
+          "martian"
+        ],
+        [
+          "climate",
+          "meteorolog",
+          "season",
+          "weather",
+          "boundary layer"
+        ]
+      ],
+      "target": 20,
+      "target_recent": 5,
+      "taken_recent": 4,
+      "taken_older": 15,
+      "screened": 321,
+      "rejected_title": 296
+    },
+    {
+      "key": "env_edl",
+      "query": "atmospheric entry aerothermodynamics hypersonic heating capsule",
+      "groups": [
+        [
+          "entry",
+          "hypersonic",
+          "aerothermo",
+          "heat shield",
+          "descent",
+          "landing"
+        ]
+      ],
+      "target": 25,
+      "target_recent": 7,
+      "taken_recent": 7,
+      "taken_older": 18,
+      "screened": 34,
+      "rejected_title": 0
+    },
+    {
+      "key": "env_dust",
+      "query": "Mars dust storm dust devil aerosol",
+      "groups": [
+        [
+          "dust",
+          "aerosol"
+        ],
+        [
+          "mars",
+          "martian",
+          "storm",
+          "devil"
+        ]
+      ],
+      "target": 15,
+      "target_recent": 4,
+      "taken_recent": 4,
+      "taken_older": 11,
+      "screened": 15,
+      "rejected_title": 0
+    },
+    {
+      "key": "env_radiation",
+      "query": "space radiation galactic cosmic rays solar particle events spacecraft",
+      "groups": [
+        [
+          "radiation",
+          "cosmic ray",
+          "solar particle",
+          "space weather",
+          "solar energetic"
+        ]
+      ],
+      "target": 15,
+      "target_recent": 4,
+      "taken_recent": 4,
+      "taken_older": 11,
+      "screened": 15,
+      "rejected_title": 0
+    },
+    {
+      "key": "env_thermal",
+      "query": "spacecraft thermal environment solar irradiance",
+      "groups": [
+        [
+          "thermal",
+          "irradiance",
+          "insolation",
+          "solar radiation"
+        ],
+        [
+          "spacecraft",
+          "surface",
+          "mars",
+          "planet",
+          "environment"
+        ]
+      ],
+      "target": 15,
+      "target_recent": 4,
+      "taken_recent": 3,
+      "taken_older": 11,
+      "screened": 363,
+      "rejected_title": 344
+    },
+    {
+      "key": "env_geology",
+      "query": "Mars surface geology regolith mineralogy",
+      "groups": [
+        [
+          "mars",
+          "martian",
+          "regolith",
+          "planetary"
+        ],
+        [
+          "geolog",
+          "regolith",
+          "mineral",
+          "soil",
+          "crater",
+          "surface"
+        ]
+      ],
+      "target": 15,
+      "target_recent": 4,
+      "taken_recent": 4,
+      "taken_older": 11,
+      "screened": 22,
+      "rejected_title": 3
+    },
+    {
+      "key": "env_numerics",
+      "query": "data assimilation planetary atmosphere numerical simulation",
+      "groups": [
+        [
+          "data assimilation",
+          "reanalysis",
+          "numerical simulation",
+          "mesoscale",
+          "large-eddy",
+          "large eddy"
+        ]
+      ],
+      "target": 20,
+      "target_recent": 5,
+      "taken_recent": 5,
+      "taken_older": 15,
+      "screened": 35,
+      "rejected_title": 10
+    },
+    {
+      "key": "integrators",
+      "query": "orbit propagator numerical method accuracy",
+      "groups": [
+        [
+          "orbit",
+          "orbital",
+          "propagat",
+          "n-body",
+          "celestial",
+          "trajector"
+        ],
+        [
+          "integrat",
+          "runge",
+          "symplectic",
+          "propagat",
+          "numerical"
+        ]
+      ],
+      "target": 8,
+      "target_recent": 8,
+      "taken_recent": 8,
+      "taken_older": 0,
+      "screened": 13,
+      "rejected_title": 5
+    },
+    {
+      "key": "navigation",
+      "query": "autonomous navigation spacecraft deep space",
+      "groups": [
+        [
+          "navigation",
+          "orbit determination"
+        ],
+        [
+          "spacecraft",
+          "deep space",
+          "interplanetary",
+          "lunar",
+          "cislunar",
+          "orbit"
+        ]
+      ],
+      "target": 1,
+      "target_recent": 1,
+      "taken_recent": 1,
+      "taken_older": 0,
+      "screened": 1,
+      "rejected_title": 0
+    },
+    {
+      "key": "software",
+      "query": "spacecraft simulation software framework",
+      "groups": [
+        [
+          "software",
+          "framework",
+          "toolkit",
+          "library",
+          "simulator",
+          "simulation tool"
+        ],
+        [
+          "space",
+          "orbit",
+          "spacecraft",
+          "mission",
+          "astrodynamic"
+        ]
+      ],
+      "target": 6,
+      "target_recent": 0,
+      "taken_recent": 0,
+      "taken_older": 6,
+      "screened": 40,
+      "rejected_title": 25
+    },
+    {
+      "key": "capture",
+      "query": "aerocapture guidance planetary orbit insertion",
+      "groups": [
+        [
+          "insertion",
+          "aerocapture",
+          "capture",
+          "aerobrak"
+        ]
+      ],
+      "target": 2,
+      "target_recent": 2,
+      "taken_recent": 1,
+      "taken_older": 0,
+      "screened": 4,
+      "rejected_title": 2
+    },
+    {
+      "key": "env_terrain",
+      "query": "lunar planetary terrain hazard detection landing site",
+      "groups": [
+        [
+          "terrain",
+          "topograph",
+          "hazard",
+          "landing site",
+          "elevation",
+          "slope",
+          "roughness"
+        ]
+      ],
+      "target": 3,
+      "target_recent": 3,
+      "taken_recent": 3,
+      "taken_older": 0,
+      "screened": 37,
+      "rejected_title": 32
+    },
+    {
+      "key": "env_mars_climate",
+      "query": "Mars water cycle CO2 seasonal cap",
+      "groups": [
+        [
+          "mars",
+          "martian"
+        ],
+        [
+          "climate",
+          "season",
+          "water",
+          "co2",
+          "polar",
+          "frost",
+          "ice"
+        ]
+      ],
+      "target": 1,
+      "target_recent": 1,
+      "taken_recent": 1,
+      "taken_older": 0,
+      "screened": 2,
+      "rejected_title": 0
+    },
+    {
+      "key": "env_thermal",
+      "query": "planetary surface temperature thermal model",
+      "groups": [
+        [
+          "thermal",
+          "temperature",
+          "irradiance",
+          "insolation",
+          "heat"
+        ],
+        [
+          "surface",
+          "spacecraft",
+          "mars",
+          "lunar",
+          "planet",
+          "regolith"
+        ]
+      ],
+      "target": 1,
+      "target_recent": 1,
+      "taken_recent": 1,
+      "taken_older": 0,
+      "screened": 1,
+      "rejected_title": 0
+    }
+  ],
+  "rejected_crossref": [
+    {
+      "doi": "10.13140/rg.2.2.14994.56008",
+      "title": "Interplanetary Mission Design Handbook: Earth-to-Mars Mission Opportunities and Mars-to-Earth Return Opportunities, 2009 - 2024",
+      "reason": "crossref: not found"
+    },
+    {
+      "doi": "10.5281/zenodo.24302561",
+      "title": "Design Blueprint: An Enceladus\u2013Titan Dual-Target Tour, Sized by Flyby, Gravity-Assist and Encounter Budgets",
+      "reason": "crossref: not found"
+    },
+    {
+      "doi": "10.5281/zenodo.24308919",
+      "title": "Design Blueprint: A Europa\u2013Ganymede Dual-Target Tour, Sized by Flyby, Gravity-Assist and Encounter Budgets",
+      "reason": "crossref: not found"
+    },
+    {
+      "doi": "10.25675/3.027226",
+      "title": "Augmented diagnostics for electric propulsion",
+      "reason": "crossref: not found"
+    },
+    {
+      "doi": "10.12762/2016.al11-14",
+      "title": "Hybrid Chemical Engines: Recent Advances from Sounding Rocket Propulsion and Vision for Spacecraft Propulsion",
+      "reason": "crossref: not found"
+    },
+    {
+      "doi": "10.2514/1.g001834",
+      "title": "Hybrid Method for Uncertainty Propagation of Orbital Motion",
+      "reason": "year mismatch (2018 vs 2016)"
+    },
+    {
+      "doi": "10.48550/arxiv.2203.13648",
+      "title": "On the Role of Fixed Points of Dynamical Systems in Training Physics-Informed Neural Networks",
+      "reason": "crossref: not found"
+    },
+    {
+      "doi": "10.13016/m2eay9-gy9k",
+      "title": "GPU-Accelerated Orbit Propagation with High-Fidelity Solar Radiation Pressure Modeling",
+      "reason": "crossref: not found"
+    },
+    {
+      "doi": "10.1088/1361-6463/aaab1c",
+      "title": "Fast micromagnetic simulations on GPU\u2014recent advances made with m u m a x 3",
+      "reason": "title mismatch (0.42)"
+    },
+    {
+      "doi": "10.13140/rg.2.2.12685.54249",
+      "title": "Using the General Mission Analysis Tool (GMAT)",
+      "reason": "crossref: not found"
+    },
+    {
+      "doi": "10.5281/zenodo.17845241",
+      "title": "Regolith Composite Architecture and Subsurface Crater Habitat Systems on Mars",
+      "reason": "crossref: not found"
+    },
+    {
+      "doi": "10.1002/2014je004649",
+      "title": "Water in the Martian regolith from OMEGA/Mars Express: Mars 3 \u00b5m absorption and water mobility",
+      "reason": "title mismatch (0.73)"
+    },
+    {
+      "doi": "10.21957/a77acfeae9",
+      "title": "IFS Documentation CY50R1 - Part 2: Data Assimilation",
+      "reason": "crossref: not found"
+    },
+    {
+      "doi": "10.5281/zenodo.20846549",
+      "title": "AI-Based Lunar Hazard Detection for Autonomous Landing",
+      "reason": "crossref: not found"
+    },
+    {
+      "doi": "10.5167/uzh-293044",
+      "title": "Assessing Potential Landing Sites With Favorable Illumination and Accessible, Potentially Volatile\u2010Rich Permanently Shadowed Regions Within Artemis Candidate Landing Regions",
+      "reason": "crossref: not found"
+    }
+  ],
+  "counts": {
+    "core": 16,
+    "general_harvested": 299,
+    "environmental": 200,
+    "recent_general": 108,
+    "recent_environmental": 52,
+    "crossref_rejections": 15
+  }
+}

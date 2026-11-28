@@ -5,7 +5,7 @@ are taken from Crossref, never typed by hand. Entries without a DOI (books, web 
 technical memoranda) are listed with their official URL and verification method.
 
 Usage: python -I tools/verify_references.py
-Writes docs/research/REFERENCES.csv, docs/research/REFERENCES.bib,
+Writes docs/research/CORE_REFERENCES.csv, docs/research/CORE_REFERENCES.bib,
        docs/research/reference_verification.json
 """
 from __future__ import annotations
@@ -127,10 +127,10 @@ def main() -> None:
         y = r["year"][:4]
         r["published_window"] = "2025-11-21..2026-11-21" if y == "2026" or (y == "2025" and False) else "before 2025-11-21"
     OUT.mkdir(parents=True, exist_ok=True)
-    with (OUT / "REFERENCES.csv").open("w", newline="", encoding="utf-8") as f:
+    with (OUT / "CORE_REFERENCES.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader(); w.writerows(rows)
-    with (OUT / "REFERENCES.bib").open("w", encoding="utf-8", newline="\n") as f:
+    with (OUT / "CORE_REFERENCES.bib").open("w", encoding="utf-8", newline="\n") as f:
         for r in rows:
             typ = "article" if r["venue"] else "misc"
             f.write(f"@{typ}{{{r['key']},\n  title = {{{r['title']}}},\n  author = {{{r['authors'].replace('; ', ' and ')}}},\n"

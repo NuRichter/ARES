@@ -4,9 +4,9 @@ Ordered by dependency. Status: ✅ done (with tests) · 🔶 partial · ⬜ not 
 
 ## Phase 0 — Environment and research
 * ✅ Environment audit
-* 🔶 Reference programme: 16 / 500 verified (environmental 0 / 200)
-* ⬜ NASA GMAT / EMTG / SPICE / Basilisk / Tudat / Orekit architecture & licence audit (SOFTWARE_REVERSE_ENGINEERING.md)
-* ⬜ UI reference research (docs/design/UI_REFERENCE_RESEARCH.md) — required before any GUI work (Addendum §4)
+* 🔶 Reference programme: 515 unique metadata-verified (general 315 incl. 108 recent; environmental 200/200); 16 core used in code; full-text review of harvested entries pending
+* 🔶 Software audit: licences/constraints done (SOFTWARE_REVERSE_ENGINEERING.md); architecture study pending
+* 🔶 UI reference research pass 1 done (docs/design/UI_REFERENCE_RESEARCH.md, UIR-01..13); pass 2 (STK, FreeFlyer, OpenSpace, Blender) pending
 
 ## Phase 2 — Native scientific engine
 * ✅ Time systems, Kepler, Lambert, RK4/DP5(4)/DOP853, approx + DE441 ephemerides, Earth–Mars porkchop & optimiser

@@ -63,9 +63,32 @@ Validation (`val_rotation`, 14/14):
   5×10⁻⁵° longitude, 2×10⁻⁶° latitude, 1960–2140.
 * Mars sidereal period 360/W₁ = 24.6229621 h against Horizons' 24.622962 h.
 
+## B-plane (`fortran/trajectory/ares_bplane.f90`)
+Kizner (1961) B-plane for a planet-centred hyperbola. **S** is the incoming asymptote, T = S×k/|S×k| and
+R = S×T for a reference pole k (normally the arrival body's true equator pole). **B** = b (S×ĥ), with
+b = |h|/v∞. The outputs are B·T, B·R and θ, together with r_p(b), inclination and asymptote declination.
+The inverse direction gives the periapsis state for a chosen (v∞ vector, r_p, θ). It also returns the θ that
+reaches a target inclination, from cos i = cos δ∞ cos θ; inclinations below |δ∞| are reported as unreachable.
+
+`ares bplane <dep> <arr> [--peri-alt km] [--inc deg]` reports, at patched-conic level:
+* the arrival v∞ in the arrival body's true equator of date (RAP, DAP)
+* the minimum inclination |DAP|
+* b for the periapsis altitude
+* B·T and B·R for both θ solutions
+
+Validation (`val_bplane`, 14 PASS + 1 NOT VALIDATED):
+* 300-case round trip at ≤ 1e-12 relative.
+* Invariance of B·T and B·R along DOP853 arcs: 7×10⁻⁸ km.
+* Far-field offset of the incoming branch from **B** matches the asymptotic q·b/(2r) to 6×10⁻⁴ and
+  converges as 1/r. This independently fixes the sign convention.
+* Periapsis reached by DOP853 from 10⁶ km: 3×10⁻⁶ km.
+* 2026 Type II arrival: DAP −13.67°, v∞ 2.7285 km/s (handbook v∞ 2.729). No published DAP was found, so it
+  is NOT VALIDATED.
+
 ## Limitations (explicit)
 * No launch-vehicle model, no parking-orbit inclination/plane-change cost, no launch-site constraints.
-* No B-plane targeting yet. The Mars true-equator frame now exists, so the arrival asymptote can be expressed in it.
+* B-plane targeting is patched-conic only. There is no differential correction of departure/TCM through
+  numerically integrated trajectories, and no approach navigation dispersions.
 * Planets are points for the heliocentric arc (no sphere-of-influence patching inside SOIs).
 * No finite burns, staging, gravity assists, J2/harmonics, solar radiation pressure, atmosphere, or
   navigation/TCM modelling yet. The n-body dynamics exist but are only used in one validation analysis

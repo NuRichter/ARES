@@ -59,6 +59,7 @@ set(ARES_CORE_SOURCES
   fortran/physics/ares_dynamics.f90
   fortran/optimization/ares_neldermead.f90
   fortran/trajectory/ares_transfer.f90
+  fortran/trajectory/ares_bplane.f90
   fortran/io/ares_io.f90
   fortran/core/ares_version.f90
 )
@@ -104,6 +105,7 @@ if(ARES_BUILD_TESTS)
       scientific_validation/val_earth_mars
       scientific_validation/val_spk
       scientific_validation/val_rotation
+      scientific_validation/val_bplane
       environmental/val_atmosphere
       environmental/val_drag
       scenarios/scn_lambert_battery)

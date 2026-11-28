@@ -18,6 +18,8 @@
 * Body orientation (IAU 2015, generated from NAIF pck00011): `ares_rotation`, `ares orient`,
   `ares_body_orientation`, `ares.body_orientation`; true and mean frames; `val_rotation` (14 checks) against
   Horizons; `tools/fetch_frame_validation.py`, `tools/gen_iau_rotation.py`.
+* B-plane (Kizner 1961): `ares_bplane`, `ares bplane` (arrival asymptote in the arrival body's true
+  equator, minimum inclination, B·T/B·R for a target inclination); `val_bplane` (14 PASS, 1 NOT VALIDATED).
 ### Changed
 * `EPHEM_AUTO` prefers SPK when the kernel is present.
 ### Fixed

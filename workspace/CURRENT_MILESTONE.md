@@ -23,7 +23,8 @@ Side deliverable: web demo in `demo/` (static, engine-computed data), deployed o
 * ✅ Native SPK reader, DE440s 1849–2150 (val_spk 19/19)
 * ✅ Per-body constants (`ares_bodies`, checked against JPL pages 21/21); any planet pair in CLI/C API; New Horizons Earth→Jupiter C3 158.78 inside published 157.7–163.9
 * ✅ Mars-equatorial / body-fixed frames, IAU 2015 for Sun, planets, Moon (val_rotation 14/14)
-* ⬜ B-plane targeting; two-part Julian date (measured impact of single JD ≤ ~1 mm; low priority)
+* ✅ B-plane (patched-conic targeting; val_bplane 14 PASS + 1 NV)
+* ⬜ two-part Julian date (measured impact of single JD ≤ ~1 mm; low priority); B-plane differential correction
 
 ## Master-spec coverage (status against the original mission; updated each block)
 | Spec § | Area | Status |

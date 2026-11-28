@@ -43,6 +43,9 @@ build\ares optimize --dep-start 2026-09-01 --dep-end 2027-01-31 --tof-min 120 --
 build\ares transfer 2026-10-31 2027-08-19 --json
 build\ares porkchop --dep-start 2026-08-01 --dep-end 2027-02-01 --tof-min 100 --tof-max 500 --out pc.csv
 build\ares ephem 499 2026-11-28T12:00
+build\ares bplane 2026-10-31 2027-08-19 --peri-alt 250 --inc 90
+build\ares orient 499 2026-11-29
+build\ares atm 11
 ```
 
 The first command finds the 2026 Type II minimum-C3 transfer: departure 2026-10-31, arrival 2027-08-19,

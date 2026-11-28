@@ -97,6 +97,11 @@
     "method": "official-url"
   },
   {
+    "key": "kizner1961",
+    "ok": true,
+    "method": "crossref"
+  },
+  {
     "key": "kuchynka2014",
     "ok": true,
     "method": "crossref"

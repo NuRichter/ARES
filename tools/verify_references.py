@@ -78,6 +78,9 @@ URL_REFS = [
     ("naif_spk_req", "SPK and DAF Required Reading", "NAIF, JPL", "2017-2021",
      "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/FORTRAN/req/spk.html", "file formats",
      "DAF/SPK type-2 layout implemented in ares_spk", "official documents read"),
+    ("kizner1961", "A method of describing miss distances for lunar and interplanetary trajectories",
+     "Kizner, W.", "1961", "https://doi.org/10.1016/0032-0633(61)90293-8", "mission design",
+     "B-plane definition implemented in ares_bplane", "DOI resolved below if available"),
     ("kuchynka2014", "New constraints on Mars rotation determined from radiometric tracking of the Opportunity Mars Exploration Rover",
      "Kuchynka, P. et al.", "2014", "https://doi.org/10.1016/j.icarus.2013.11.015", "reference frames",
      "Mars rotation model adopted by IAU 2015", "DOI resolved below if available"),
@@ -92,7 +95,7 @@ URL_REFS = [
      "software", "DOP853 coefficients source; cross-implementation check", "DOI resolved below if available"),
 ]
 EXTRA_DOIS = {"hairer1993": "10.1007/978-3-540-78862-1", "scipy2020": "10.1038/s41592-019-0686-2",
-              "kuchynka2014": "10.1016/j.icarus.2013.11.015"}
+              "kuchynka2014": "10.1016/j.icarus.2013.11.015", "kizner1961": "10.1016/0032-0633(61)90293-8"}
 
 
 def crossref(doi: str) -> dict | None:

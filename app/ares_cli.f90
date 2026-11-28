@@ -21,7 +21,10 @@ program ares_cli
   use ares_transfer
   use ares_io
   use ares_atm_ussa76
-  use ares_rotation, only: iau_orientation
+  use ares_rotation, only: iau_orientation, iau_icrf_to_body_equator, iau_has_body
+  use ares_bplane, only: b_from_rp, bplane_theta_for_inclination, bplane_periapsis_state, bplane_from_state, &
+                         bplane_t
+  use ares_vec, only: ecliptic_to_equatorial
   use, intrinsic :: iso_fortran_env, only: output_unit, error_unit
   implicit none
 
@@ -43,6 +46,7 @@ program ares_cli
   case ('porkchop'); call cmd_porkchop()
   case ('atm');      call cmd_atm()
   case ('orient');   call cmd_orient()
+  case ('bplane');   call cmd_bplane()
   case ('help', '--help', '-h'); call usage()
   case default
     call fail(ARES_ERR_INPUT, 'unknown command "' // cmd // '" (try: ares help)')
@@ -62,6 +66,8 @@ contains
     write(*, '(a)') '                [--dep-step N] [--tof-step N] --out FILE.csv [mission options]'
     write(*, '(a)') '  ares atm      <geometric-altitude-km> [--json]   (U.S. Standard Atmosphere 1976, -5..86 km)'
     write(*, '(a)') '  ares orient   <naif-id> <epoch-utc> [--mean] [--json]   (IAU 2015 pole and prime meridian)'
+    write(*, '(a)') '  ares bplane   <depart-utc> <arrive-utc> [mission options] [--inc deg] [--json]'
+    write(*, '(a)') '                arrival asymptote in the arrival body''s true equator; B-plane for --peri-alt'
     write(*, '(a)') 'Epochs: UTC, ISO-8601 (YYYY-MM-DD[THH:MM[:SS]]). Durations in days.'
     write(*, '(a)') 'Mission options: --from NAIF (399) --to NAIF (499) --model auto|spk|table|approx'
     write(*, '(a)') '  --park-alt KM (200) --peri-alt KM (400) --apo-alt KM (400) --no-capture'
@@ -365,6 +371,63 @@ contains
       write(*, '(a,f12.5,a)')  '  gravity                ', s%g_ms2, ' m/s^2'
     end if
   end subroutine cmd_atm
+
+  subroutine cmd_bplane()
+    type(transfer_config_t) :: cfg
+    type(transfer_t) :: tr
+    type(bplane_t) :: bp
+    real(dp) :: jd1, jd2, m(3, 3), vm(3), dap, rap, rp, b, inc, th(2), rper(3), vper(3), bt(2), br(2)
+    integer :: st, i, nsol
+    if (nargs < 3) call fail(ARES_ERR_INPUT, 'usage: ares bplane <depart-utc> <arrive-utc> [--inc deg]')
+    call read_mission(cfg)
+    jd1 = epoch_tdb(arg(2), 'departure')
+    jd2 = epoch_tdb(arg(3), 'arrival')
+    if (.not. iau_has_body(cfg%arr_body)) call fail(ARES_ERR_INPUT, 'no IAU rotation model for the arrival body')
+    call compute_transfer(cfg, jd1, jd2, tr)
+    if (tr%stat /= ARES_OK) call fail(tr%stat, 'transfer computation failed')
+    call iau_icrf_to_body_equator(cfg%arr_body, jd2, m, st)
+    vm = matmul(m, ecliptic_to_equatorial(tr%vinf_arr))
+    dap = asin(vm(3) / norm2(vm)) * RAD2DEG
+    rap = modulo(atan2(vm(2), vm(1)) * RAD2DEG, 360.0_dp)
+    rp = cfg%r_arr_body + cfg%arr_peri_alt
+    b = b_from_rp(rp, norm2(vm), cfg%mu_arr)
+    nsol = 0
+    inc = num(opt('--inc'), '--inc', -1.0_dp)
+    if (inc >= 0.0_dp) then
+      call bplane_theta_for_inclination(inc, dap, th(1), th(2), st)
+      if (st /= ARES_OK) call fail(st, 'requested inclination is below the minimum |DAP|')
+      nsol = 2
+      do i = 1, 2        ! B.T, B.R from the actual periapsis state (pole = +z of the body equator frame)
+        call bplane_periapsis_state(vm, cfg%mu_arr, rp, th(i), [0.0_dp, 0.0_dp, 1.0_dp], rper, vper, st)
+        call bplane_from_state(rper, vper, cfg%mu_arr, [0.0_dp, 0.0_dp, 1.0_dp], bp, st)
+        bt(i) = bp%b_dot_t; br(i) = bp%b_dot_r
+      end do
+    end if
+    if (flag('--json')) then
+      write(*, '(a)') '{' // json_kv_int('arrival_body', cfg%arr_body) // ', ' // &
+        json_kv_str('frame', 'arrival body true equator and IAU node of date (IAU 2015)') // ', ' // &
+        json_kv_real('vinf_kms', norm2(vm)) // ', ' // json_kv_real('rap_deg', rap) // ', ' // &
+        json_kv_real('dap_deg', dap) // ', ' // json_kv_real('min_inclination_deg', abs(dap)) // ', ' // &
+        json_kv_real('rp_km', rp) // ', ' // json_kv_real('b_km', b) // ', ' // json_kv_int('solutions', nsol)
+      do i = 1, nsol
+        write(*, '(a)') ', ' // json_kv_real('theta' // itoa(i) // '_deg', th(i)) // ', ' // &
+          json_kv_real('bt' // itoa(i) // '_km', bt(i)) // ', ' // json_kv_real('br' // itoa(i) // '_km', br(i))
+      end do
+      write(*, '(a)') '}'
+    else
+      write(*, '(a,i0,a)') 'arrival body ', cfg%arr_body, '   frame: true equator and IAU node of date (IAU 2015)'
+      write(*, '(a,a,a,a)') 'departure ', utc_str(jd1), '   arrival ', utc_str(jd2)
+      write(*, '(a,f10.4)') 'v_inf arrival [km/s]      ', norm2(vm)
+      write(*, '(a,f10.4)') 'RAP [deg]                 ', rap
+      write(*, '(a,f10.4)') 'DAP [deg]                 ', dap
+      write(*, '(a,f10.4)') 'min. inclination [deg]    ', abs(dap)
+      write(*, '(a,f10.2,a,f10.2)') 'r_p [km]                  ', rp, '   b [km] ', b
+      do i = 1, nsol
+        write(*, '(a,f6.2,a,f9.3,a,f11.2,a,f11.2)') 'inc ', inc, '  theta [deg] ', th(i), '   B.T [km] ', bt(i), &
+             '   B.R [km] ', br(i)
+      end do
+    end if
+  end subroutine cmd_bplane
 
   subroutine cmd_orient()
     integer :: naif, st

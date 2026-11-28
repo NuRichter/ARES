@@ -5,6 +5,9 @@
 Status: **milestone 1 (native scientific engine), version 0.1.0-dev.** This README describes what exists today.
 The full programme (GUI, environment laboratory, terrain, ML, 3D) is planned in `docs/ROADMAP.md`.
 
+**Live demo:** https://ares-demo-ivory.vercel.app — 2026 Earth→Mars porkchop, transfers and validation status, with
+all numbers computed by the engine (see `demo/README.md`).
+
 ## What works now
 
 * Native Modern Fortran (2018) engine: time scales (UTC/TAI/TT/TDB with IERS leap seconds), Kepler and

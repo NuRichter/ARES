@@ -1,5 +1,7 @@
 # ARES web demo
 
+Live: https://ares-demo-ivory.vercel.app
+
 A static web page that presents results of the ARES engine: the 2026 Earth→Mars porkchop, highlighted
 transfers with their heliocentric arcs, the 2026–2043 opportunities compared with NASA/TM-2010-216764, and the
 test-suite status.

@@ -21,6 +21,7 @@ program ares_cli
   use ares_transfer
   use ares_io
   use ares_atm_ussa76
+  use ares_atm_profile, only: atm_profile_t, profile_state_t
   use ares_rotation, only: iau_orientation, iau_icrf_to_body_equator, iau_has_body
   use ares_bplane, only: b_from_rp, bplane_theta_for_inclination, bplane_periapsis_state, bplane_from_state, &
                          bplane_t
@@ -64,7 +65,8 @@ contains
     write(*, '(a)') '                [--objective c3|vinf|dv] [--type any|1|2] [mission options] [--json]'
     write(*, '(a)') '  ares porkchop --dep-start D --dep-end D --tof-min N --tof-max N'
     write(*, '(a)') '                [--dep-step N] [--tof-step N] --out FILE.csv [mission options]'
-    write(*, '(a)') '  ares atm      <geometric-altitude-km> [--json]   (U.S. Standard Atmosphere 1976, -5..86 km)'
+    write(*, '(a)') '  ares atm      <altitude-km> [--body 399|499] [--json]   Earth: USSA-1976 (-5..86 km);'
+    write(*, '(a)') '                Mars: Pathfinder measured EDL profile (9..141 km above the landing site)'
     write(*, '(a)') '  ares orient   <naif-id> <epoch-utc> [--mean] [--json]   (IAU 2015 pole and prime meridian)'
     write(*, '(a)') '  ares bplane   <depart-utc> <arrive-utc> [mission options] [--inc deg] [--json]'
     write(*, '(a)') '                arrival asymptote in the arrival body''s true equator; B-plane for --peri-alt'
@@ -350,7 +352,14 @@ contains
   subroutine cmd_atm()
     type(atm_state_t) :: s
     integer :: st
-    if (nargs < 2) call fail(ARES_ERR_INPUT, 'usage: ares atm <geometric-altitude-km>')
+    if (nargs < 2) call fail(ARES_ERR_INPUT, 'usage: ares atm <geometric-altitude-km> [--body 399|499]')
+    select case (opt('--body'))
+    case ('', '399', 'earth')
+    case ('499', 'mars')
+      call atm_mars(num(arg(2), 'altitude', 0.0_dp)); return
+    case default
+      call fail(ARES_ERR_INPUT, '--body must be 399 (Earth, USSA-1976) or 499 (Mars, measured profile)')
+    end select
     call ussa76(num(arg(2), 'altitude', 0.0_dp), s, st)
     if (st /= ARES_OK) call fail(st, 'altitude outside -5..86 km (USSA-1976 below 86 km)')
     if (flag('--json')) then
@@ -428,6 +437,33 @@ contains
       end do
     end if
   end subroutine cmd_bplane
+
+  subroutine atm_mars(z)
+    real(dp), intent(in) :: z
+    type(atm_profile_t) :: pr
+    type(profile_state_t) :: s
+    integer :: st
+    call pr%load(ephem_get_data_dir() // '/atmosphere/mars/mpf_edl_profile.csv', st)
+    if (st /= ARES_OK) call fail(st, 'Mars profile not found: run python -I tools/fetch_mars_profiles.py')
+    call pr%eval(z, s, st)
+    if (st /= ARES_OK) call fail(st, 'altitude outside the measured profile (8.959..140.855 km above the landing site)')
+    if (flag('--json')) then
+      write(*, '(a)') '{' // json_kv_str('model', 'MPF_EDL_1997') // ', ' // json_kv_real('alt_km', z) // ', ' // &
+        json_kv_real('rho_kgm3', s%rho) // ', ' // json_kv_real('p_pa', s%p_pa) // ', ' // &
+        json_kv_real('t_k', s%t_k) // ', ' // json_kv_real('rho_3s_plus', s%rho_3s_plus) // ', ' // &
+        json_kv_real('rho_3s_minus', s%rho_3s_minus) // ', ' // &
+        json_kv_str('source', 'PDS MPFL-M-ASIMET-4-DDR-EDL-V1.0') // '}'
+    else
+      write(*, '(a)') 'Mars: Pathfinder ASI/MET measured entry profile, 1997-07-04, Ares Vallis (one atmosphere state,'
+      write(*, '(a)') '      not a climatology; altitude above the landing site, radius 3389.72 km)'
+      write(*, '(a,f12.4,a)')  '  altitude               ', z, ' km'
+      write(*, '(a,es12.5,a,es9.2,a,es9.2,a)') '  density                ', s%rho, ' kg/m^3  (3-sigma +', &
+           s%rho_3s_plus, ' / -', s%rho_3s_minus, ')'
+      write(*, '(a,es12.5,a)') '  pressure               ', s%p_pa, ' Pa'
+      write(*, '(a,f12.3,a,f6.2,a)') '  temperature            ', s%t_k, ' K  (3-sigma +', s%t_3s_plus, ')'
+      write(*, '(a,f12.3,a)')  '  mean molecular weight  ', s%m_amu, ' amu'
+    end if
+  end subroutine atm_mars
 
   subroutine cmd_orient()
     integer :: naif, st

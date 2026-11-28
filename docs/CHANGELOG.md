@@ -20,6 +20,9 @@
   Horizons; `tools/fetch_frame_validation.py`, `tools/gen_iau_rotation.py`.
 * B-plane (Kizner 1961): `ares_bplane`, `ares bplane` (arrival asymptote in the arrival body's true
   equator, minimum inclination, B·T/B·R for a target inclination); `val_bplane` (14 PASS, 1 NOT VALIDATED).
+* Mars atmosphere, first step (ADR-006): tabulated-profile model `ares_atm_profile`, Mars Pathfinder measured
+  EDL profile from PDS (`tools/fetch_mars_profiles.py`), `profile_drag_t`, `ares atm --body 499`;
+  `val_mars_profile` (12 checks).
 ### Changed
 * `EPHEM_AUTO` prefers SPK when the kernel is present.
 ### Fixed

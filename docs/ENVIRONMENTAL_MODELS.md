@@ -41,6 +41,34 @@ terminal velocity vs √(2g/(ρC_dA/m)) within 0.05 %, energy non-increasing ove
 co-rotating particle, two-body recovered with drag off. Above 86 km the density is 0 and every such evaluation is
 counted (`n_above`) — orbital decay in LEO needs an upper-atmosphere model that ARES does not have yet.
 
+## 2. Mars: measured vertical profile (Mars Pathfinder EDL, 9–141 km) — `fortran/atmosphere/ares_atm_profile.f90`
+
+| Field (spec §7.5) | Value |
+|---|---|
+| Model identifier | `MPF_EDL_1997` (generic loader: any profile in the ARES table format) |
+| Version / source | PDS data set MPFL-M-ASIMET-4-DDR-EDL-V1.0, `EDL_DDR.TAB` (MD5 e994b24c…); Magalhães, Schofield & Seiff 1999, doi:10.1029/1998JE900041 |
+| Input conditions | none (one measured atmosphere state) |
+| Spatial coordinate | altitude above the landing site [km], reference radius 3389.72 km |
+| Epoch | 1997-07-04 16:51–16:54 UTC (entry); Ls ≈ 143°, local night, ~19°N, Ares Vallis |
+| Outputs (units) | ρ [kg/m³], p [Pa], T [K], mean molecular weight [amu], 3σ bands of ρ and T |
+| Validity range | 8.959 ≤ z ≤ 140.855 km; outside → `ARES_ERR_DOMAIN` (no extrapolation) |
+| Uncertainty | measurement 3σ as tabulated, e.g. ρ ±2 % at 20 km. **Not** the atmosphere's variability with season, local time, latitude or dust, which is much larger and not represented. |
+
+Derivation (PDS): density comes from entry accelerations, pressure from hydrostatic integration, and
+temperature from the ideal-gas law using Viking-1 UAMS molecular weights.
+
+Validation (`val_mars_profile`, 12/12):
+* ideal gas at all 701 nodes: ≤ 1.0×10⁻⁴
+* hydrostatic p(9) − p(141 km) against ∫ρg dz: 1.5×10⁻³
+* nodes reproduced exactly; out-of-range rejected
+* `profile_drag_t` terminal velocity at 18.6 km within 0.4 % of √(2g/(ρC_dA/m)); energy non-increasing;
+  zero drag when co-rotating
+
+Interfaces: `ares atm <km> --body 499 [--json]`.
+
+Why this source, and why not MCD, Mars-GRAM or the NASA Glenn fit: see ADR-006.
+
 ## Planned (not implemented)
-Mars atmosphere (Mars Climate Database / Mars-GRAM access to be researched), Earth upper atmosphere (> 86 km,
-e.g. NRLMSIS), winds, terrain, space environment.
+A Mars climatology (MCD or Mars-GRAM can only be used from the user's own licensed copy, ADR-006); a second
+independent Mars profile for cross-validation (Viking 1/2, MSL, InSight); Earth upper atmosphere (> 86 km,
+e.g. NRLMSIS); winds; terrain; space environment.

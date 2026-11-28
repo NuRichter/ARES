@@ -97,6 +97,11 @@
     "method": "official-url"
   },
   {
+    "key": "magalhaes1999",
+    "ok": true,
+    "method": "crossref"
+  },
+  {
     "key": "kizner1961",
     "ok": true,
     "method": "crossref"

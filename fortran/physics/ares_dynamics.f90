@@ -12,11 +12,15 @@
 !>                Earth); omega_E = 7.292115e-5 rad/s (IERS Conventions 2003 Table 1.1; IAU 2009 constants).
 !>                USSA-1976 covers h <= 86 km only: above it the density is taken as 0 and counted in n_above
 !>                (no upper-atmosphere model yet - reported, not hidden).
+!>  profile_drag_t  any body: point mass + drag in a co-rotating TABULATED atmosphere (ares_atm_profile),
+!>                altitude h = |r| - r_ref (the profile's reference radius). Outside the tabulated altitudes the
+!>                drag is not computed and the evaluation is counted (n_above / n_below): no extrapolation.
 !> State vector y = [x, y, z, vx, vy, vz] in km and km/s; time t in seconds.
 module ares_dynamics
   use ares_kinds, only: dp
   use ares_constants, only: SEC_PER_DAY, GM_EARTH, R_EARTH_EQ
   use ares_atm_ussa76, only: atm_state_t, ussa76
+  use ares_atm_profile, only: atm_profile_t, profile_state_t
   use ares_ode, only: ode_system_t
   use ares_ephemeris, only: ephem_state, FRAME_ECLIPJ2000, EPHEM_AUTO
   use ares_status
@@ -58,6 +62,17 @@ module ares_dynamics
     procedure :: rhs => earthdrag_rhs
   end type earth_drag_t
 
+  type, extends(ode_system_t), public :: profile_drag_t
+    real(dp) :: mu = 0.0_dp                     !< km^3/s^2
+    real(dp) :: r_ref = 0.0_dp                  !< km, radius the profile altitudes refer to
+    real(dp) :: omega = 0.0_dp                  !< rad/s, body rotation rate (atmosphere co-rotates)
+    real(dp) :: cd_a_over_m = 0.0_dp            !< m^2/kg
+    type(atm_profile_t) :: atm
+    integer  :: n_above = 0, n_below = 0, nrhs = 0
+  contains
+    procedure :: rhs => profdrag_rhs
+  end type profile_drag_t
+
 contains
 
   subroutine earthdrag_rhs(self, t, y, dydt)
@@ -89,6 +104,34 @@ contains
     ! rho [kg/m^3] * (Cd A/m) [m^2/kg] * v^2 [(km/s)^2 = 1e6 m^2/s^2] -> m/s^2 ; x 1e-3 -> km/s^2
     dydt(4:6) = dydt(4:6) - 0.5_dp * rho * self%cd_a_over_m * vr * vrel * 1.0e3_dp
   end subroutine earthdrag_rhs
+
+  subroutine profdrag_rhs(self, t, y, dydt)
+    class(profile_drag_t), intent(inout) :: self
+    real(dp), intent(in) :: t
+    real(dp), intent(in) :: y(:)
+    real(dp), intent(out) :: dydt(:)
+    real(dp) :: r(3), v(3), vrel(3), rn, h, vr
+    type(profile_state_t) :: a
+    integer :: st
+    associate (unused => t); end associate
+    r = y(1:3); v = y(4:6); rn = norm2(r)
+    dydt(1:3) = v
+    dydt(4:6) = -self%mu * r / rn**3
+    self%nrhs = self%nrhs + 1
+    if (self%cd_a_over_m <= 0.0_dp .or. self%atm%n < 2) return
+    h = rn - self%r_ref
+    if (h > self%atm%alt_max()) then
+      self%n_above = self%n_above + 1; return
+    end if
+    if (h < self%atm%alt_min()) then
+      self%n_below = self%n_below + 1; return
+    end if
+    call self%atm%eval(h, a, st)
+    if (st /= ARES_OK) return
+    vrel = [v(1) + self%omega*r(2), v(2) - self%omega*r(1), v(3)]
+    vr = norm2(vrel)
+    dydt(4:6) = dydt(4:6) - 0.5_dp * a%rho * self%cd_a_over_m * vr * vrel * 1.0e3_dp
+  end subroutine profdrag_rhs
 
   subroutine twobody_rhs(self, t, y, dydt)
     class(twobody_t), intent(inout) :: self

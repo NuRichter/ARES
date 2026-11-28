@@ -56,6 +56,7 @@ set(ARES_CORE_SOURCES
   fortran/integration/ares_rk_tableaux.f90
   fortran/integration/ares_ode.f90
   fortran/atmosphere/ares_atm_ussa76.f90
+  fortran/atmosphere/ares_atm_profile.f90
   fortran/physics/ares_dynamics.f90
   fortran/optimization/ares_neldermead.f90
   fortran/trajectory/ares_transfer.f90
@@ -108,6 +109,7 @@ if(ARES_BUILD_TESTS)
       scientific_validation/val_bplane
       environmental/val_atmosphere
       environmental/val_drag
+      environmental/val_mars_profile
       scenarios/scn_lambert_battery)
     get_filename_component(tname ${t} NAME)
     add_executable(${tname} tests/${t}.f90)

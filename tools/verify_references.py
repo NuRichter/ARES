@@ -78,6 +78,10 @@ URL_REFS = [
     ("naif_spk_req", "SPK and DAF Required Reading", "NAIF, JPL", "2017-2021",
      "https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/FORTRAN/req/spk.html", "file formats",
      "DAF/SPK type-2 layout implemented in ares_spk", "official documents read"),
+    ("magalhaes1999", "Results of the Mars Pathfinder atmospheric structure investigation",
+     "Magalhaes, J. A.; Schofield, J. T.; Seiff, A.", "1999", "https://doi.org/10.1029/1998JE900041",
+     "environment / Mars atmosphere", "default Mars profile (PDS MPFL-M-ASIMET-4-DDR-EDL-V1.0)",
+     "DOI resolved below if available; PDS label read"),
     ("kizner1961", "A method of describing miss distances for lunar and interplanetary trajectories",
      "Kizner, W.", "1961", "https://doi.org/10.1016/0032-0633(61)90293-8", "mission design",
      "B-plane definition implemented in ares_bplane", "DOI resolved below if available"),
@@ -95,7 +99,8 @@ URL_REFS = [
      "software", "DOP853 coefficients source; cross-implementation check", "DOI resolved below if available"),
 ]
 EXTRA_DOIS = {"hairer1993": "10.1007/978-3-540-78862-1", "scipy2020": "10.1038/s41592-019-0686-2",
-              "kuchynka2014": "10.1016/j.icarus.2013.11.015", "kizner1961": "10.1016/0032-0633(61)90293-8"}
+              "kuchynka2014": "10.1016/j.icarus.2013.11.015", "kizner1961": "10.1016/0032-0633(61)90293-8",
+              "magalhaes1999": "10.1029/1998JE900041"}
 
 
 def crossref(doi: str) -> dict | None:

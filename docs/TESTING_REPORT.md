@@ -24,7 +24,8 @@ Status vocabulary: PASS · FAIL · WARNING · SKIPPED · NOT VALIDATED (measured
 | val_drag (added 2026-11-29) | environment → dynamics coupling | 5 | 0 | 0 | 0 |
 | val_rotation (added 2026-11-29) | body orientation vs Horizons | 14 | 0 | 0 | 0 |
 | val_bplane (added 2026-11-29) | B-plane geometry, numerical asymptote | 14 | 0 | 0 | 1 |
-| **Total** | | **256** | **0** | **14** | **10** |
+| val_mars_profile (added 2026-11-29) | Mars measured profile, profile drag | 12 | 0 | 0 | 0 |
+| **Total** | | **268** | **0** | **14** | **10** |
 
 Reproduce: `cmake -S . -B build -G Ninja && cmake --build build && ctest --test-dir build` then
 `python -I -m unittest discover -s tests/python -v`.

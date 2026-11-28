@@ -1,5 +1,8 @@
 # Third-Party Notices
 
+ARES itself is released under the MIT License (`LICENSE`). The components below keep their own
+licences; all are compatible with distributing ARES under MIT.
+
 ## Software components linked into ARES binaries
 * **GCC runtime libraries** (libgfortran, libquadmath, libgomp, libgcc) — statically linked into
   `ares_capi.dll`. GPL-3.0 with the GCC Runtime Library Exception, which permits distribution of programs

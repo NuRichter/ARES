@@ -60,5 +60,5 @@ print(best["c3_km2s2"], best["tof_days"])
 * `workspace/` — execution log, current milestone, blockers, recovery guide
 
 ## Licence
-Not yet chosen — see `workspace/BLOCKERS.md`. Third-party material: `THIRD_PARTY_NOTICES.md`.
+MIT — see `LICENSE`. Third-party material and its licences: `THIRD_PARTY_NOTICES.md`.
 ARES is an independent project and is not affiliated with NASA, JPL, ESA or ULA.

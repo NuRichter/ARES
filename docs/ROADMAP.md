@@ -30,4 +30,4 @@ Ordered by dependency. Status: ✅ done (with tests) · 🔶 partial · ⬜ not 
 ## Phase 7–9
 * 🔶 Scenarios: 2 400 seeded Lambert cases + 9 opportunity validations (target 5 000 across 12 categories)
 * 🔶 Performance: porkchop benchmark done; binary/HDF5 output next
-* ⬜ CI workflow (not written yet: needs a tested Linux build first), packaging, licence selection
+* ⬜ CI workflow (not written yet: needs a tested Linux build first), packaging (licence: MIT, done)

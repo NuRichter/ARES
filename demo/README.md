@@ -42,7 +42,9 @@ python -I -m http.server 8765 --directory demo/web
 ```
 
 ## Deploy
-Static site, no build step. Vercel project root directory: `demo/web`.
+Static site, no build step. Vercel project `ares-demo`: root directory `demo/web`, framework preset
+"Other", no build/install command, Git-connected to `NuRichter/ARES` with production branch `main` — every
+push to `main` redeploys. Data must be rebuilt locally (the engine is not run on Vercel) and committed.
 
 ## Third-party assets
 IBM Plex Sans and IBM Plex Mono, loaded from Google Fonts — SIL Open Font License 1.1

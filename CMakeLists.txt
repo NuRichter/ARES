@@ -53,6 +53,7 @@ set(ARES_CORE_SOURCES
   fortran/ephemeris/ares_ephemeris.f90
   fortran/integration/ares_rk_tableaux.f90
   fortran/integration/ares_ode.f90
+  fortran/atmosphere/ares_atm_ussa76.f90
   fortran/physics/ares_dynamics.f90
   fortran/optimization/ares_neldermead.f90
   fortran/trajectory/ares_transfer.f90
@@ -100,6 +101,7 @@ if(ARES_BUILD_TESTS)
       scientific_validation/val_ephemeris
       scientific_validation/val_earth_mars
       scientific_validation/val_spk
+      environmental/val_atmosphere
       scenarios/scn_lambert_battery)
     get_filename_component(tname ${t} NAME)
     add_executable(${tname} tests/${t}.f90)

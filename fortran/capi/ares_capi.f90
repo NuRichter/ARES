@@ -26,6 +26,7 @@ module ares_capi
   use ares_ode
   use ares_dynamics, only: twobody_t
   use ares_bodies, only: body_t, body_lookup
+  use ares_atm_ussa76, only: atm_state_t, ussa76
   implicit none
   private
 
@@ -140,6 +141,18 @@ contains
     cfg%capture = params(7) /= 0.0_dp
     cfg%nrev = nint(params(8))
   end subroutine to_cfg
+
+  !> U.S. Standard Atmosphere 1976 at geometric altitude z_km. out(10) = z_km, h_km, T [K], T_M [K],
+  !> P [Pa], rho [kg/m^3], a [m/s], mu [kg/(m s)], nu [m^2/s], g [m/s^2].
+  integer(c_int) function ares_atm_ussa76_eval(z_km, out) bind(C, name='ares_atm_ussa76_eval')
+    real(c_double), value :: z_km
+    real(c_double), intent(out) :: out(10)
+    type(atm_state_t) :: s
+    integer :: st
+    call ussa76(z_km, s, st)
+    out = [s%z_km, s%h_km, s%t_k, s%tm_k, s%p_pa, s%rho, s%a_ms, s%mu, s%nu, s%g_ms2]
+    ares_atm_ussa76_eval = st
+  end function ares_atm_ussa76_eval
 
   !> Body constants: GM [km^3/s^2], radius [km], is_system (1 if GM includes satellites).
   integer(c_int) function ares_body_info(naif, gm, r_eq, is_system) bind(C, name='ares_body_info')

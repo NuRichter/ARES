@@ -7,6 +7,10 @@
 * `val_spk` suite (23 checks incl. New Horizons Earth→Jupiter weak reference).
 * `ares_bodies` (GM, radii for Sun, Mercury–Neptune, Moon); CLI `--from/--to` any pair; `ares_body_info` C API;
   `tests/python/test_bodies.py` checks the table against the stored JPL SSD pages.
+* U.S. Standard Atmosphere 1976 (0–86 km): `ares_atm_ussa76`, `ares atm`, `ares_atm_ussa76_eval`,
+  `ares.atmosphere_ussa76`; `val_atmosphere` (29 checks); `docs/ENVIRONMENTAL_MODELS.md`.
+* `tools/literature_corpus.py` (OpenAlex/Crossref corpus) and `docs/research/ALGORITHM_COMPARISON.md`.
+* Static guard `tests/python/test_binding_labels.py`.
 ### Changed
 * `EPHEM_AUTO` prefers SPK when the kernel is present.
 ### Fixed

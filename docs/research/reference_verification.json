@@ -77,6 +77,26 @@
     "method": "official-url"
   },
   {
+    "key": "coesa1976",
+    "ok": true,
+    "method": "official-url"
+  },
+  {
+    "key": "sergeyevsky1982_jupiter",
+    "ok": true,
+    "method": "official-url"
+  },
+  {
+    "key": "jhuapl_nh2006",
+    "ok": true,
+    "method": "official-url"
+  },
+  {
+    "key": "naif_spk_req",
+    "ok": true,
+    "method": "official-url"
+  },
+  {
     "key": "hairer1993",
     "ok": true,
     "method": "crossref"

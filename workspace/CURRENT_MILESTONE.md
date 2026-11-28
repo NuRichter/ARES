@@ -14,6 +14,10 @@ Acceptance evidence: docs/TESTING_REPORT.md (0 FAIL), NASA/TM-2010-216764 agreem
 
 Side deliverable: web demo in `demo/` (static, engine-computed data), deployed on Vercel.
 
+**M3 — Environment engine (started 2026-11-29)**
+* ✅ U.S. Standard Atmosphere 1976, 0–86 km (val_atmosphere 29/29)
+* ⬜ drag in dynamics; Mars atmosphere; upper atmosphere > 86 km
+
 **M2b — Engine generality (in progress, started 2026-11-29)**
 * ✅ Native SPK reader, DE440s 1849–2150 (val_spk 19/19)
 * ✅ Per-body constants (`ares_bodies`, checked against JPL pages 21/21); any planet pair in CLI/C API; New Horizons Earth→Jupiter C3 158.78 inside published 157.7–163.9

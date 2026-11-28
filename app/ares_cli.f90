@@ -20,6 +20,7 @@ program ares_cli
   use ares_ephemeris
   use ares_transfer
   use ares_io
+  use ares_atm_ussa76
   use, intrinsic :: iso_fortran_env, only: output_unit, error_unit
   implicit none
 
@@ -39,6 +40,7 @@ program ares_cli
   case ('transfer'); call cmd_transfer()
   case ('optimize'); call cmd_optimize()
   case ('porkchop'); call cmd_porkchop()
+  case ('atm');      call cmd_atm()
   case ('help', '--help', '-h'); call usage()
   case default
     call fail(ARES_ERR_INPUT, 'unknown command "' // cmd // '" (try: ares help)')
@@ -56,6 +58,7 @@ contains
     write(*, '(a)') '                [--objective c3|vinf|dv] [--type any|1|2] [mission options] [--json]'
     write(*, '(a)') '  ares porkchop --dep-start D --dep-end D --tof-min N --tof-max N'
     write(*, '(a)') '                [--dep-step N] [--tof-step N] --out FILE.csv [mission options]'
+    write(*, '(a)') '  ares atm      <geometric-altitude-km> [--json]   (U.S. Standard Atmosphere 1976, -5..86 km)'
     write(*, '(a)') 'Epochs: UTC, ISO-8601 (YYYY-MM-DD[THH:MM[:SS]]). Durations in days.'
     write(*, '(a)') 'Mission options: --from NAIF (399) --to NAIF (499) --model auto|spk|table|approx'
     write(*, '(a)') '  --park-alt KM (200) --peri-alt KM (400) --apo-alt KM (400) --no-capture'
@@ -334,6 +337,31 @@ contains
     write(*, '(a,i0,a)') '  valid points: ', count(sg == ARES_OK), ''
     if (any(sg == ARES_OK)) write(*, '(a,f10.4,a)') '  min C3: ', minval(c3, mask=(sg == ARES_OK)), ' km^2/s^2'
   end subroutine cmd_porkchop
+
+  subroutine cmd_atm()
+    type(atm_state_t) :: s
+    integer :: st
+    if (nargs < 2) call fail(ARES_ERR_INPUT, 'usage: ares atm <geometric-altitude-km>')
+    call ussa76(num(arg(2), 'altitude', 0.0_dp), s, st)
+    if (st /= ARES_OK) call fail(st, 'altitude outside -5..86 km (USSA-1976 below 86 km)')
+    if (flag('--json')) then
+      write(*, '(a)') '{' // json_kv_str('model', USSA76_ID) // ', ' // json_kv_real('z_km', s%z_km) // ', ' // &
+        json_kv_real('h_km', s%h_km) // ', ' // json_kv_real('t_k', s%t_k) // ', ' // json_kv_real('p_pa', s%p_pa) // &
+        ', ' // json_kv_real('rho_kgm3', s%rho) // ', ' // json_kv_real('a_ms', s%a_ms) // ', ' // &
+        json_kv_real('mu_kgms', s%mu) // ', ' // json_kv_real('g_ms2', s%g_ms2) // ', ' // &
+        json_kv_str('source', USSA76_SOURCE) // '}'
+    else
+      write(*, '(a)') 'U.S. Standard Atmosphere 1976 (reference atmosphere, not a forecast)'
+      write(*, '(a,f12.4,a)')  '  geometric altitude Z   ', s%z_km, ' km'
+      write(*, '(a,f12.4,a)')  '  geopotential H         ', s%h_km, " km'"
+      write(*, '(a,f12.3,a)')  '  temperature            ', s%t_k, ' K'
+      write(*, '(a,es12.5,a)') '  pressure               ', s%p_pa, ' Pa'
+      write(*, '(a,es12.5,a)') '  density                ', s%rho, ' kg/m^3'
+      write(*, '(a,f12.3,a)')  '  speed of sound         ', s%a_ms, ' m/s'
+      write(*, '(a,es12.5,a)') '  dynamic viscosity      ', s%mu, ' kg/(m s)'
+      write(*, '(a,f12.5,a)')  '  gravity                ', s%g_ms2, ' m/s^2'
+    end if
+  end subroutine cmd_atm
 
   function itoa(i) result(s)
     integer, intent(in) :: i

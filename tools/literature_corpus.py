@@ -16,7 +16,7 @@ Pipeline (resumable; checkpoints in workspace/CHECKPOINTS/literature/):
 Only bibliographic metadata is stored (no abstracts). No personal contact data is sent to the APIs.
 
 Usage:
-  python -I tools/literature_corpus.py harvest [--per-query N]
+  python -I tools/literature_corpus.py harvest [--per-query N]   (default 2000 screened per query)
   python -I tools/literature_corpus.py verify
   python -I tools/literature_corpus.py report
 """
@@ -28,6 +28,7 @@ import json
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
@@ -139,15 +140,74 @@ TOPICS = [
 SELECT = "id,doi,display_name,publication_date,cited_by_count,open_access,primary_location,authorships,type"
 
 
+class QuotaExhausted(RuntimeError):
+    """The API's free daily budget is used up; stop instead of writing empty checkpoints."""
+
+
 def get_json(url: str) -> dict:
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    for attempt in range(5):
+    for attempt in range(6):
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with urllib.request.urlopen(req, timeout=120) as r:
                 return json.load(r)
+        except urllib.error.HTTPError as e:
+            body = e.read()[:300].decode("utf-8", "replace")
+            if e.code == 429 and "budget" in body.lower():
+                raise QuotaExhausted(body) from e
+            time.sleep(10 * (attempt + 1) if e.code == 429 else 3 * (attempt + 1))
         except Exception:  # noqa: BLE001
-            time.sleep(2 * (attempt + 1))
+            time.sleep(3 * (attempt + 1))
     return {}
+
+
+def _cr_record(it: dict, key: str, domain: str, hits: list[str]) -> dict:
+    dp = ((it.get("issued") or {}).get("date-parts") or [[None]])[0]
+    y = dp[0] if dp and dp[0] else None
+    date = "" if not y else f"{y:04d}-{(dp[1] if len(dp) > 1 and dp[1] else 1):02d}-{(dp[2] if len(dp) > 2 and dp[2] else 1):02d}"
+    au = it.get("author") or []
+    fa = ""
+    if au:
+        fa = " ".join(x for x in (au[0].get("given", ""), au[0].get("family", "")) if x) or au[0].get("name", "")
+    return {"doi": (it.get("DOI") or "").lower(), "title": (it.get("title") or [""])[0], "first_author": fa,
+            "n_authors": len(au), "publication_date": date, "venue": (it.get("container-title") or [""])[0],
+            "type": it.get("type", ""), "cited_by": it.get("is-referenced-by-count", 0), "oa": "",
+            "openalex": "", "topic": key, "domain": domain, "matched": "|".join(hits), "source": "crossref"}
+
+
+def harvest_crossref(per_query: int) -> None:
+    """Discovery through the Crossref REST API (no key, no personal data): relevance-sorted cursor paging.
+    Records come from the DOI registry itself, so DOI/title/date are authoritative by construction."""
+    CK.mkdir(parents=True, exist_ok=True)
+    flt = (f"until-pub-date:{DATE_MAX},type:journal-article,type:proceedings-article,type:book-chapter,"
+           "type:report,type:posted-content")
+    sel = "DOI,title,author,issued,container-title,type,is-referenced-by-count"
+    for key, domain, query, groups in TOPICS:
+        ck = CK / f"{key}.json"
+        if ck.exists():
+            print(f"{key:18s} checkpoint present, skipped", flush=True)
+            continue
+        recs, cursor, screened = [], "*", 0
+        while cursor and screened < per_query:
+            url = "https://api.crossref.org/works?" + urllib.parse.urlencode(
+                {"query.bibliographic": query, "filter": flt, "rows": 500, "cursor": cursor, "sort": "score",
+                 "order": "desc", "select": sel})
+            msg = get_json(url).get("message") or {}
+            items = msg.get("items", [])
+            if not items:
+                break
+            for it in items:
+                screened += 1
+                hits = gate((it.get("title") or [""])[0], groups)
+                if hits is not None and it.get("DOI"):
+                    recs.append(_cr_record(it, key, domain, hits))
+            cursor = msg.get("next-cursor")
+            time.sleep(1.5)
+        if screened == 0:
+            print(f"{key:18s} no response; checkpoint NOT written", flush=True)
+            continue
+        ck.write_text(json.dumps({"key": key, "query": query, "screened": screened, "source": "crossref",
+                                  "records": recs}), encoding="utf-8")
+        print(f"{key:18s} screened {screened:6d} kept {len(recs):6d} (crossref)", flush=True)
 
 
 def norm_title(t: str) -> str:
@@ -182,10 +242,13 @@ def harvest(per_query: int) -> None:
         if ck.exists():
             print(f"{key:18s} checkpoint present, skipped")
             continue
-        recs, cursor, screened, kept = [], "*", 0, 0
-        while cursor and screened < per_query:
+        # Basic page paging (OpenAlex serves up to 10 000 results per query this way without an API key;
+        # cursor paging now requires a key, which would mean sending the owner's e-mail - not done).
+        recs, screened, kept, page = [], 0, 0, 0
+        while screened < per_query and page < 50:
+            page += 1
             url = "https://api.openalex.org/works?" + urllib.parse.urlencode(
-                {"search": query, "filter": filt, "per-page": 200, "cursor": cursor, "select": SELECT})
+                {"search": query, "filter": filt, "per-page": 200, "page": page, "select": SELECT})
             d = get_json(url)
             res = d.get("results", [])
             if not res:
@@ -205,7 +268,8 @@ def harvest(per_query: int) -> None:
                              "oa": (w.get("open_access") or {}).get("oa_status") or "", "openalex": w.get("id", ""),
                              "topic": key, "domain": domain, "matched": "|".join(hits)})
                 kept += 1
-            cursor = (d.get("meta") or {}).get("next_cursor")
+            if len(res) < 200:
+                break
             time.sleep(0.12)
         ck.write_text(json.dumps({"key": key, "query": query, "screened": screened, "records": recs}), encoding="utf-8")
         print(f"{key:18s} screened {screened:6d} kept {kept:6d}", flush=True)
@@ -243,6 +307,9 @@ def verify() -> None:
     recs = merge()
     vfile = CK / "_crossref.json"
     done = json.loads(vfile.read_text(encoding="utf-8")) if vfile.exists() else {}
+    for r in recs:                                  # registry-sourced records: authoritative by construction
+        if r.get("source") == "crossref":
+            done[r["doi"]] = "registry"
     todo = [r for r in recs if r["doi"] not in done and "," not in r["doi"]]
     print(f"{len(recs)} unique records; {len(todo)} DOIs to verify", flush=True)
     batch = 40
@@ -284,12 +351,14 @@ def report() -> None:
         r["crossref"] = done.get(r["doi"], "unchecked")
     recs.sort(key=lambda r: (r["domains"].split("|")[0], r["publication_date"]), reverse=False)
     OUT.mkdir(parents=True, exist_ok=True)
+    for r in recs:
+        r.setdefault("source", "openalex")
     fields = ["doi", "title", "first_author", "n_authors", "publication_date", "venue", "type", "cited_by", "oa",
-              "domains", "topics", "matched", "window", "crossref", "openalex"]
+              "domains", "topics", "matched", "window", "source", "crossref", "openalex"]
     with (OUT / "LITERATURE_CORPUS.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         w.writeheader(); w.writerows(recs)
-    ver = [r for r in recs if r["crossref"] == "verified"]
+    ver = [r for r in recs if r["crossref"] in ("verified", "registry")]
     st = Counter(r["crossref"].split(":")[0] for r in recs)
     by_dom = Counter(d for r in ver for d in r["domains"].split("|"))
     by_top = Counter(t for r in ver for t in r["topics"].split("|"))
@@ -311,9 +380,14 @@ def report() -> None:
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "harvest"
+    n = int(sys.argv[sys.argv.index("--per-query") + 1]) if "--per-query" in sys.argv else 2000
     if cmd == "harvest":
-        n = int(sys.argv[sys.argv.index("--per-query") + 1]) if "--per-query" in sys.argv else 1200
-        harvest(n)
+        try:
+            harvest(n)
+        except QuotaExhausted as e:
+            print("OpenAlex free daily budget exhausted; stopping (no empty checkpoints written):", str(e)[:160])
+    elif cmd == "harvest-crossref":
+        harvest_crossref(n)
     elif cmd == "verify":
         verify()
     elif cmd == "report":

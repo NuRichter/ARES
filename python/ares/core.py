@@ -78,9 +78,10 @@ def lib() -> C.CDLL:
     L.ares_porkchop.argtypes = [_PD, _D, _D, _I, _D, _D, _I, _PD, _PD, _PD, _PI]
     L.ares_optimize.argtypes = [_PD, _I, _I, _D, _D, _D, _D, _PD, _PD]
     L.ares_body_info.argtypes = [_I, C.POINTER(_D), C.POINTER(_D), C.POINTER(_I)]
+    L.ares_atm_ussa76_eval.argtypes = [_D, _PD]
     for name in ("ares_capi_version", "ares_set_data_dir", "ares_utc_to_tdb", "ares_tdb_to_utc",
                  "ares_lambert_solve", "ares_kepler_propagate", "ares_ode_twobody", "ares_ephem_state",
-                 "ares_transfer_compute", "ares_porkchop", "ares_optimize", "ares_body_info"):
+                 "ares_transfer_compute", "ares_porkchop", "ares_optimize", "ares_body_info", "ares_atm_ussa76_eval"):
         getattr(L, name).restype = _I
     data = os.environ.get("ARES_DATA_DIR", str(_project_root() / "data"))
     b = data.encode()
@@ -127,6 +128,14 @@ def ode_twobody(mu: float, y0, t1: float, method: int = ODE_DOP853, rtol: float 
     _check(lib().ares_ode_twobody(mu, np.ascontiguousarray(y0, float), t1, method, rtol, atol,
                                   rk4_steps, y1, counts), "ode_twobody")
     return y1, {"nfev": int(counts[0]), "naccept": int(counts[1]), "nreject": int(counts[2])}
+
+
+def atmosphere_ussa76(z_km: float) -> dict:
+    """U.S. Standard Atmosphere 1976 (valid -5..86 km geometric)."""
+    out = np.zeros(10)
+    _check(lib().ares_atm_ussa76_eval(z_km, out), "atmosphere_ussa76")
+    keys = ("z_km", "h_km", "t_k", "tm_k", "p_pa", "rho_kgm3", "a_ms", "mu_kgms", "nu_m2s", "g_ms2")
+    return {"model": "USSA1976", **{k: float(v) for k, v in zip(keys, out)}}
 
 
 def body_info(naif: int) -> dict:
